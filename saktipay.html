@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d24">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SaktiPay">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEjUlEQVR42tWaS2xUVRiAv//emel0pu9GWghNmyqlQklISIskJGpgoURDdMPGUE18xFhNfMQNsjDGlTEaJcbqimUNkUQWxW5Ao0EFpKEUbQMkbRVCpzp9TOm87j0uOp2ZO3PvTGsX9JzNTM499/+//57/dR9CiRE+2KEQQQQQQKTgFzCW/0v+nNu6rJyCdUZuTjzOneu/LF6MrgfCBzqUU+n9g8+fm/viYhGvoQu8CNT1dauSBmxk+JX/dW/0KFcDdIBf0V/35l7lMEAn+JV1dW8/onI7oBl8dg6QjZIq1wq/IsfQGR4BQ2f4zA7oC4+w7EK6wmcM0Bc+G8S6wuftgJ7wuSDWFF4EfGuBrw0KL+yq5GBbgG31JlUBIZ5WxFKKaEIxuWAzsWBzYiROJI7j3KnnajA9uvq4BTMJxdVZm9NTaQbvWKu+CL7Vwm9vNBk4XEtz2NmBh/1C2C80haCz3gTgm5spIgmrqOx7jaAJW0PC1pDJoS0m5+5avHQpSdwus4OG4FsNvGnAV0/UZOH/jSve+XGRX+6mWbKgvdbgUFuA5x+uoDHoIa9gPHp2iRsxm4AJPQ/4+HRPgM2Vy+sebzI5vjPAsWupkvDOIC7h83ua/WxvMLPKPx9eYnAiRTShSFiKP6I2Hw/H6Tm1QP/1BDYuSt3uBQWSSvgpYvHBtaTj8JEWk6CvNDwiyy5ULmAfyoMHiKVwDbQlS/H+pbi7UlcDcgF7MaqK3Ko1bDAWU57w3pW4INvYBbr7dgfpbvatLdsUGeDMNm5LFJSEzwZxuVQ5HLEcglurDb57qpqpmM2laYsrMxYXptOMRm3vVOmyA/l6uhvNosw0GackfMaFyuf5sVmLM7eSPN0ecChpqTJoqTJ4pt0PwM15m4+uJjgzmS7O8y4bgMhyEDeavLfD5zg+8LdNwi4NL7kdKF+kXv/hHpG44mhnBT7DPR0+WGPw5f5Kmn9P8PV4yqm8YJw/EPRMq+dnbD4cT5eFRwSpPrJLraXCbgoZPNnmZ1+zj72bTJpCxdYsphVdpxdJkpM3+WzYs5AlbYgkFCPzim9v2wxO26uCz8TA2tqD6bji5FiSk+NJEGFng0lfVwWHW3MuEPYJ2+pMRudszyB+7FyCG4uqbJ4v5+LGenub0Vmb135eYiJmu/h46SBeL3xxO+0Bv3+Lj+PdldRUiKtSJWDlpfG0gol7yimnRB34v/AUBrHXlfebwqtdFRztDHDqVoqhv9KMRG3mU4rmkMGLnQHaq3Ox8P3tNAvpglTpWgfUuuCdlbic22R8u7cjQG9HwDOD/Dlvc2w4VSzH9dHy+uCzQVwO/so/Fm9dWKKrwWRHvcnmkFDtF2r8gg1EE4rrczZn76QZmLBIKRc5rvBqXfAISE3vbnW/bkbWDZ8fxDrCY2TaaV3hESmsA3rBl2yndYB3f7ClEbx7JdYI3vOeWBd416fTOsEjYMz1XxZd4WdeGRKjqCfRBH6lOzGA5TfgmsFHXh4Sx3vi2RMZIzSCL3pTP/vZb6ITvOu3ErOf/Cq6wHt+rbIy6t/dpzZKtvFi/A99PlB+LraEbQAAAABJRU5ErkJggg==">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEjUlEQVR42tWaS2xUVRiAv//emel0pu9GWghNmyqlQklISIskJGpgoURDdMPGUE18xFhNfMQNsjDGlTEaJcbqimUNkUQWxW5Ao0EFpKEUbQMkbRVCpzp9TOm87j0uOp2ZO3PvTGsX9JzNTM499/+//57/dR9CiRE+2KEQQQQQQKTgFzCW/0v+nNu6rJyCdUZuTjzOneu/LF6MrgfCBzqUU+n9g8+fm/viYhGvoQu8CNT1dauSBmxk+JX/dW/0KFcDdIBf0V/35l7lMEAn+JV1dW8/onI7oBl8dg6QjZIq1wq/IsfQGR4BQ2f4zA7oC4+w7EK6wmcM0Bc+G8S6wuftgJ7wuSDWFF4EfGuBrw0KL+yq5GBbgG31JlUBIZ5WxFKKaEIxuWAzsWBzYiROJI7j3KnnajA9uvq4BTMJxdVZm9NTaQbvWKu+CL7Vwm9vNBk4XEtz2NmBh/1C2C80haCz3gTgm5spIgmrqOx7jaAJW0PC1pDJoS0m5+5avHQpSdwus4OG4FsNvGnAV0/UZOH/jSve+XGRX+6mWbKgvdbgUFuA5x+uoDHoIa9gPHp2iRsxm4AJPQ/4+HRPgM2Vy+sebzI5vjPAsWupkvDOIC7h83ua/WxvMLPKPx9eYnAiRTShSFiKP6I2Hw/H6Tm1QP/1BDYuSt3uBQWSSvgpYvHBtaTj8JEWk6CvNDwiyy5ULmAfyoMHiKVwDbQlS/H+pbi7UlcDcgF7MaqK3Ko1bDAWU57w3pW4INvYBbr7dgfpbvatLdsUGeDMNm5LFJSEzwZxuVQ5HLEcglurDb57qpqpmM2laYsrMxYXptOMRm3vVOmyA/l6uhvNosw0GackfMaFyuf5sVmLM7eSPN0ecChpqTJoqTJ4pt0PwM15m4+uJjgzmS7O8y4bgMhyEDeavLfD5zg+8LdNwi4NL7kdKF+kXv/hHpG44mhnBT7DPR0+WGPw5f5Kmn9P8PV4yqm8YJw/EPRMq+dnbD4cT5eFRwSpPrJLraXCbgoZPNnmZ1+zj72bTJpCxdYsphVdpxdJkpM3+WzYs5AlbYgkFCPzim9v2wxO26uCz8TA2tqD6bji5FiSk+NJEGFng0lfVwWHW3MuEPYJ2+pMRudszyB+7FyCG4uqbJ4v5+LGenub0Vmb135eYiJmu/h46SBeL3xxO+0Bv3+Lj+PdldRUiKtSJWDlpfG0gol7yimnRB34v/AUBrHXlfebwqtdFRztDHDqVoqhv9KMRG3mU4rmkMGLnQHaq3Ox8P3tNAvpglTpWgfUuuCdlbic22R8u7cjQG9HwDOD/Dlvc2w4VSzH9dHy+uCzQVwO/so/Fm9dWKKrwWRHvcnmkFDtF2r8gg1EE4rrczZn76QZmLBIKRc5rvBqXfAISE3vbnW/bkbWDZ8fxDrCY2TaaV3hESmsA3rBl2yndYB3f7ClEbx7JdYI3vOeWBd416fTOsEjYMz1XxZd4WdeGRKjqCfRBH6lOzGA5TfgmsFHXh4Sx3vi2RMZIzSCL3pTP/vZb6ITvOu3ErOf/Cq6wHt+rbIy6t/dpzZKtvFi/A99PlB+LraEbQAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>SaktiPay – Dompet Deposit Sakti Box</title>
+<style>
+:root{--g:#16a34a;--gd:#0f7a37;--gl:#e8f7ee;--bg:#f4f7f5;--cd:#fff;--k:#111827;--m:#6b7280;--l:#e5e7eb;--r:#dc2626;--rl:#fee2e2;--gold:#f5c542;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#22c55e;--gd:#86efac;--gl:#10321d;--bg:#0b110e;--cd:#17201b;--k:#f3f4f6;--m:#9ca3af;--l:#2a352e;--r:#f87171;--rl:#3b1616;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#22c55e;--gd:#86efac;--gl:#10321d;--bg:#0b110e;--cd:#17201b;--k:#f3f4f6;--m:#9ca3af;--l:#2a352e;--r:#f87171;--rl:#3b1616;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--k);overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);-webkit-touch-callout:none}
+button,.mem,.go,label{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,input,select{font:inherit;touch-action:manipulation}
+input,select,textarea{font-size:16px;-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+.w{max-width:640px;margin:0 auto;padding:0 16px}
+.top{background:linear-gradient(150deg,#0b3d24,#16a34a);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 16px 64px;margin-left:calc(-1 * env(safe-area-inset-left,0px));margin-right:calc(-1 * env(safe-area-inset-right,0px));padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px));border-radius:0 0 28px 28px}
+.top .w{display:flex;justify-content:space-between;align-items:flex-start}
+.top h1{font-size:24px;letter-spacing:.4px}.top h1 b{color:var(--gold)}
+.top p{font-size:12.5px;opacity:.85;margin-top:2px}
+.tot{text-align:right}.tot small{font-size:11.5px;opacity:.85;display:block}.tot b{font-size:20px}
+.card{background:var(--cd);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.up{margin-top:-44px}
+h2{font-size:16px;margin-bottom:10px}
+.in{width:100%;padding:13px 14px;border:1px solid var(--l);border-radius:14px;background:var(--bg);color:var(--k);outline:none;margin-bottom:10px}
+.in:focus{border-color:var(--g)}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;color:var(--m);padding:11px;border-radius:11px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--g);color:#fff}
+.seg button.on.bl{background:var(--r)}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ch button{border:1px solid var(--l);background:var(--bg);color:var(--k);border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer}
+.mem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:14px;cursor:pointer;border:1px solid transparent}
+.mem:active,.mem.on{background:var(--gl);border-color:var(--g)}
+.mem b{font-size:15px}.mem small{display:block;color:var(--m);font-size:12px;margin-top:1px}
+.sd{font-weight:800;color:var(--gd);white-space:nowrap}.sd.lo{color:var(--r)}
+.pv{background:var(--gl);color:var(--gd);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;font-weight:600;line-height:1.5}
+.pv.er{background:var(--rl);color:var(--r)}
+.go{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:16px;color:#fff;background:var(--g);cursor:pointer;text-align:center;text-decoration:none}
+.go.bl{background:var(--r)}.go.wa{background:#25d366}.go.ot{background:var(--gl);color:var(--gd)}
+.go:disabled{opacity:.5}
+.cx{display:block;width:100%;background:none;border:0;color:var(--m);padding:12px;cursor:pointer}
+.kt{background:linear-gradient(140deg,#0b3d24,#16a34a 70%,#4ade80);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.kt small{opacity:.85;font-size:12px}.kt .n{font-size:18px;font-weight:700;margin-top:18px}.kt .s{font-size:28px;font-weight:800;margin-top:2px}
+.kt .cd{position:absolute;right:16px;top:14px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.h{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--l);font-size:14px}
+.h:last-child{border:0}.h small{display:block;color:var(--m);font-size:12px}
+.pl{color:var(--gd);font-weight:800}.mi{color:var(--r);font-weight:800}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.st div{background:var(--bg);border-radius:14px;padding:12px}.st small{color:var(--m);font-size:12px}.st b{display:block;font-size:16px;margin-top:2px}
+.emp{text-align:center;color:var(--m);padding:26px 8px;font-size:14px}
+.tb{position:fixed;left:0;right:0;bottom:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);background:var(--cd);border-top:1px solid var(--l);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+.tb button{flex:1;border:0;background:none;color:var(--m);font-size:11.5px;font-weight:600;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tb button i{font-style:normal;font-size:20px}.tb button.on{color:var(--g)}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.sh.on{display:flex}
+.pan{background:var(--cd);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.pan h3{font-size:19px;margin-bottom:4px}.pan .lb{font-size:13px;color:var(--m);margin-bottom:12px}
+.r2{display:flex;gap:8px}.r2>*{flex:1;min-width:0}
+.pg{display:flex;gap:6px;margin-bottom:12px}.pg button{flex:1;border:1px solid var(--l);background:var(--bg);color:var(--k);padding:9px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}.pg button.on{background:var(--g);border-color:var(--g);color:#fff}
+.lk{display:none;position:fixed;inset:0;z-index:50;background:linear-gradient(150deg,#0b3d24,#16a34a);color:#fff;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;gap:12px}
+.lk h1{font-size:30px}.lk h1 b{color:var(--gold)}
+.lk input{width:200px;text-align:center;font-size:26px;letter-spacing:8px;padding:12px;border-radius:14px;border:0;outline:none;color:#111;background:#fff}
+.lk button{border:0;border-radius:14px;padding:13px 40px;font-weight:800;font-size:16px;background:var(--gold);color:#3b2a00;cursor:pointer}
+.fab{display:flex;gap:8px;margin-bottom:12px}.fab .in{margin:0;flex:1}.fab button{width:auto;padding:0 16px}
+</style>
+<script>try{var t=localStorage.getItem("sb_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="sb-fb.js"></script>
+<script src="sb-sync.js"></script>
+</head>
+<body>
+<div class="top"><div class="w"><div><h1>SAKTI<b>PAY</b></h1><p>Dompet deposit belanja sayur racik</p></div><div class="tot"><small>Saldo beredar</small><b id="tt">Rp0</b></div></div></div>
+<div class="w up" id="pg"></div>
+<nav class="tb" id="tb"><button data-t="k"><i>🧾</i>Kasir</button><button data-t="m"><i>💳</i>Member</button><button data-t="l"><i>📊</i>Laporan</button><button data-t="a"><i>⚙️</i>Atur</button></nav>
+<div class="lk" id="lk"><h1>SAKTI<b>PAY</b></h1><p>Masukkan PIN untuk membuka</p><input id="lp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"><div id="le" style="min-height:20px;font-weight:700"></div><button id="lo">Buka</button></div>
+<div class="sh" id="sh"><div class="pan" id="pan"></div></div>
+
+<script>
+(function(){
+var KEY="saktipay_v2",D={cs:[],tx:[],seq:0,tiers:[[100000,5],[300000,8],[500000,10]],min:25000,pin:"",paid:{},idle:30,auto:0};
+SB.guard("pay",true);SB.track(["saktipay_v2","sb_orders_v1"]);
+try{var raw=localStorage.getItem(KEY)||localStorage.getItem("saktipay_v1");if(raw){var p=JSON.parse(raw);if(p&&p.cs){D.cs=p.cs;D.tx=p.tx||[];D.seq=p.seq||0;if(p.tiers)D.tiers=p.tiers;if(p.pin)D.pin=p.pin;if(p.paid)D.paid=p.paid;if(p.min!=null)D.min=p.min;if(p.idle!=null)D.idle=p.idle;if(p.auto)D.auto=1;D.cs.forEach(function(c){if(!c.code)c.code=code(++D.seq)})}}}catch(e){}
+var $=function(i){return document.getElementById(i)},tab="k",sel=null,mode="topup",rng="d",pend=null;
+function code(n){return "SP-"+("00"+n).slice(-3)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}try{pubWallets()}catch(e){}}
+function rp(n){return "Rp"+Math.round(n).toLocaleString("id-ID")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(t){var d=new Date(t),B=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];return d.getDate()+" "+B[d.getMonth()]+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function wa(n){n=String(n||"").replace(/\D/g,"");if(n.charAt(0)==="0")n="62"+n.slice(1);return n}
+function uid(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function find(id){return D.cs.filter(function(c){return c.id===id})[0]}
+function bonus(a){var b=0;D.tiers.forEach(function(t){if(t[0]>0&&a>=t[0])b=Math.floor(a*t[1]/100)});return b}
+function open(h){$("pan").innerHTML=h;$("sh").classList.add("on");document.body.style.overflow="hidden"}
+function close(){$("sh").classList.remove("on");document.body.style.overflow=""}
+function sod(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function wlink(c,m){return '<a class="go wa" target="_blank" rel="noopener" href="https://wa.me/'+wa(c.ph)+'?text='+encodeURIComponent(m)+'" style="margin-bottom:8px">Kirim ke WhatsApp</a>'}
+function line(t){return fmt(t.t)+" · "+(t.type==="topup"?"Top-up +"+rp(t.amt)+(t.bonus?" (bonus "+rp(t.bonus)+")":""):t.type==="koreksi"?"Koreksi "+(t.amt>=0?"+":"−")+rp(Math.abs(t.amt)):"Belanja −"+rp(t.amt))+" → sisa "+rp(t.after)}
+function hr(t,nm){var tu=t.type==="topup",kr=t.type==="koreksi",pos=tu||(kr&&t.amt>0);return '<div class="h"'+(t.v?' style="opacity:.5"':'')+'><div><b>'+(nm!=null?esc(nm):(tu?"Top-up":kr?"Koreksi":"Belanja"))+'</b><small>'+(nm!=null?(tu?"Top-up":kr?"Koreksi":"Belanja")+' · ':'')+fmt(t.t)+(t.bonus?' · bonus '+rp(t.bonus):'')+(t.note?' · '+esc(t.note):'')+(t.v?' · dibatalkan':'')+'</small></div><div style="text-align:right"><span class="'+(pos?"pl":"mi")+'"'+(t.v?' style="text-decoration:line-through"':'')+'>'+(pos?"+":"−")+rp(Math.abs(t.amt))+'</span><small>Sisa '+rp(t.after)+'</small></div></div>'}
+function rows(L){return L.length?L.map(function(t){var c=find(t.cid);return hr(t,c?c.name:"(dihapus)")}).join(""):'<div class="emp">Belum ada transaksi</div>'}
+function lastTx(cid){return D.tx.filter(function(t){return t.cid===cid&&!t.v}).sort(function(a,b){return b.t-a.t})[0]}
+function voidTx(t){var c=find(t.cid);if(!c||lastTx(c.id)!==t)return false;var d=t.type==="topup"?-(t.amt+(t.bonus||0)):t.type==="koreksi"?-t.amt:t.amt;if(c.bal+d<0)return false;c.bal+=d;t.v=1;save();return true}
+function confirmVoid(t){var c=find(t.cid),tu=t.type==="topup",na=c.bal+(tu?-(t.amt+(t.bonus||0)):t.type==="koreksi"?-t.amt:t.amt);
+  open('<h3>Batalkan transaksi?</h3><p class="lb">'+esc(c.name)+' · '+(tu?"Top-up ":t.type==="koreksi"?"Koreksi ":"Belanja ")+rp(Math.abs(t.amt))+(t.bonus?" (+bonus "+rp(t.bonus)+")":"")+' · '+fmt(t.t)+'<br>Saldo menjadi <b>'+rp(na)+'</b>. Riwayat tetap tersimpan dengan tanda dibatalkan.</p>'+(na<0?'<div class="pv er">Saldo tidak cukup untuk membatalkan top-up ini.</div>':'<button class="go bl" id="ok">Ya, batalkan</button>')+'<button class="cx" id="cx">Kembali</button>');
+  $("cx").onclick=close;if($("ok"))$("ok").onclick=function(){voidTx(t);close();render()}}
+function hsh(s){var h=5381;s=String(s)+"sakti";for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h)}
+function lock(){if(!D.pin)return;$("lk").style.display="flex";$("lp").value="";$("le").textContent="";document.body.style.overflow="hidden"}
+function unlock(){if(hsh($("lp").value)===D.pin){$("lk").style.display="none";document.body.style.overflow=""}else{$("le").textContent="PIN salah";$("lp").value=""}}
+function parseWA(t){var m=t.match(/Total[^0-9\n]*Rp\s*([\d.]+)/i);if(!m)return null;var a=+m[1].replace(/\./g,"")||0,n=(t.match(/Nama\s*:\s*(.+)/i)||[])[1],mm=null;
+  if(n){n=n.trim().toLowerCase();var L=D.cs.filter(function(c){var x=c.name.toLowerCase();return x===n||x.indexOf(n)>=0||n.indexOf(x)>=0});if(L.length===1)mm=L[0]}return a?{a:a,c:mm}:null}
+function tierTxt(){return D.tiers.filter(function(t){return t[0]>0}).map(function(t){return "top-up "+rp(t[0])+" bonus "+t[1]+"%"}).join(", ")}
+function cardImg(c){var cv=document.createElement("canvas");cv.width=1000;cv.height=600;var x=cv.getContext("2d"),g=x.createLinearGradient(0,0,1000,600);g.addColorStop(0,"#0b3d24");g.addColorStop(.7,"#16a34a");g.addColorStop(1,"#4ade80");
+  x.fillStyle=g;x.beginPath();if(x.roundRect)x.roundRect(0,0,1000,600,48);else x.rect(0,0,1000,600);x.fill();
+  x.fillStyle="#fff";x.font="700 44px system-ui,sans-serif";x.fillText("SAKTI",60,100);var w=x.measureText("SAKTI").width;x.fillStyle="#f5c542";x.fillText("PAY",60+w+8,100);
+  x.font="800 40px system-ui,sans-serif";x.textAlign="right";x.fillText(c.code,940,100);x.textAlign="left";
+  x.fillStyle="rgba(255,255,255,.85)";x.font="500 30px system-ui,sans-serif";x.fillText("Saldo",60,270);
+  x.fillStyle="#fff";x.font="800 96px system-ui,sans-serif";x.fillText(rp(c.bal),60,370);x.font="700 46px system-ui,sans-serif";x.fillText(c.name,60,500);
+  x.fillStyle="rgba(255,255,255,.7)";x.font="500 24px system-ui,sans-serif";x.fillText("Sakti Box · diperbarui "+fmt(Date.now()),60,550);return cv}
+function showCard(c){var cv=cardImg(c),F=null;cv.toBlob(function(b){try{F=new File([b],"kartu-"+c.code+".png",{type:"image/png"})}catch(e){}},"image/png");
+  open('<h3>Kartu '+esc(c.name)+'</h3><p class="lb">Tekan lama gambar untuk menyimpan, atau bagikan langsung.</p><img src="'+cv.toDataURL("image/png")+'" alt="Kartu SaktiPay" style="width:100%;border-radius:16px;margin-bottom:12px"><button class="go" id="sc">📤 Bagikan gambar</button><button class="cx" id="cx">Tutup</button>');
+  $("cx").onclick=close;$("sc").onclick=function(){if(F&&navigator.canShare&&navigator.canShare({files:[F]}))navigator.share({files:[F],title:"Kartu SaktiPay"}).catch(function(){});else this.textContent="Tekan lama gambar lalu pilih Simpan"}}
+function remind(){var low=D.cs.filter(function(c){return c.bal<D.min}).sort(function(a,b){return a.bal-b.bal});
+  open('<h3>Pengingat top-up</h3><p class="lb">Ketuk Kirim untuk membuka WhatsApp dengan pesan yang sudah siap.</p>'+low.map(function(c){var m="Halo "+c.name+", saldo SaktiPay Anda tinggal "+rp(c.bal)+". Yuk top-up supaya belanja sayur racik makin praktis"+(tierTxt()?" ("+tierTxt()+")":"")+". Terima kasih 🙏 Sakti Box";
+    return '<div class="h"><div><b>'+esc(c.name)+'</b><small>'+(c.ph?rp(c.bal):"Tanpa nomor WA")+'</small></div>'+(c.ph?'<a class="go wa" style="width:auto;padding:8px 16px;font-size:14px;margin:0" target="_blank" rel="noopener" href="https://wa.me/'+wa(c.ph)+'?text='+encodeURIComponent(m)+'">Kirim</a>':'')+'</div>'}).join("")+'<button class="cx" id="cx">Tutup</button>');$("cx").onclick=close}
+
+function render(){
+  try{tqBadge()}catch(e){}$("pg").onclick=null;  var tot=0;D.cs.forEach(function(c){tot+=c.bal});$("tt").textContent=rp(tot);
+  $("tb").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
+  ({k:vK,m:vM,l:vL,a:vA})[tab]()
+}
+/* ---- Kasir ---- */
+function vK(){
+  var q=($("sq")||{}).value||"",c=sel&&find(sel);
+  $("pg").innerHTML='<div id="inb"></div><div class="card"><textarea class="in" id="pw" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="📋 Tempel pesan pesanan WhatsApp untuk membaca total otomatis" style="margin-bottom:0"></textarea></div>'+(pend?'<div class="pv">🧾 Total pesanan terbaca <b>'+rp(pend.a)+'</b>'+(c?'':' · pilih member untuk memotong saldo')+'</div>':'')+'<div class="card"><div class="seg"><button data-md="topup" class="'+(mode==="topup"?"on":"")+'">⬆️ Top-up</button><button data-md="belanja" class="bl '+(mode==="belanja"?"on bl":"")+'">🛒 Belanja</button></div>'+
+  (c?'<div class="mem on" id="chg"><div><b>'+esc(c.name)+'</b><small>'+c.code+' · ketuk untuk ganti</small></div><div class="sd">'+rp(c.bal)+'</div></div>':'<input class="in" id="sq" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="🔍 Cari member (nama / kode / nomor)" value="'+esc(q)+'"><div id="ml"></div>')+
+  (c?'<input class="in" id="am" type="number" inputmode="numeric" min="0" placeholder="Jumlah (Rp)" style="margin-top:10px"><div class="ch" id="qa">'+(mode==="topup"?[50000,100000,300000,500000]:[15000,25000,50000,100000]).map(function(a){return '<button data-v="'+a+'">+'+a/1000+'rb</button>'}).join("")+'</div><input class="in" id="no" placeholder="Catatan (opsional)"><div class="pv" id="pv"></div><button class="go'+(mode==="topup"?"":" bl")+'" id="go">'+(mode==="topup"?"Proses top-up":"Potong saldo")+'</button>':'')+'</div>'+
+  '<div class="card"><h2>Transaksi terakhir</h2>'+rows(D.tx.slice().sort(function(a,b){return b.t-a.t}).slice(0,5))+'</div>';
+  fillInb();
+  $("pw").oninput=function(){var r=parseWA(this.value);if(!r)return;pend={a:r.a,note:"Pesanan WA"};mode="belanja";if(r.c)sel=r.c.id;render()};
+  if(!c){fillML();$("sq").oninput=fillML;return}
+  var am=$("am");function pv(){var a=+am.value||0,e=mode==="belanja"&&a>c.bal,b=mode==="topup"?bonus(a):0;$("pv").className="pv"+(e?" er":"");$("pv").innerHTML=e?"Saldo tidak cukup (kurang "+rp(a-c.bal)+")":mode==="topup"?"Bonus: <b>"+rp(b)+"</b> · Saldo setelahnya: <b>"+rp(c.bal+a+b)+"</b>":"Saldo setelahnya: <b>"+rp(c.bal-a)+"</b>";$("go").disabled=!a||e}
+  if(pend&&mode==="belanja"){am.value=pend.a;$("no").value=pend.note}
+  pv();am.oninput=pv;
+  $("qa").onclick=function(e){var b=e.target.closest("button");if(b){am.value=(+am.value||0)+ +b.dataset.v;pv()}};
+  $("go").onclick=function(){var a=Math.round(+am.value||0);if(a<=0)return;var tu=mode==="topup",b=tu?bonus(a):0;if(!tu&&a>c.bal)return;
+    pend=null;c.bal+=tu?a+b:-a;var t={id:uid(),cid:c.id,type:mode,amt:a,bonus:b,note:$("no").value.trim(),t:Date.now(),after:c.bal};D.tx.push(t);try{SB.log("SaktiPay "+(tu?"top up ":"potong saldo ")+rp(a)+(b?" (+bonus "+rp(b)+")":"")+" · "+c.name)}catch(e){}save();render();
+    var m="*Struk SaktiPay*\nHalo "+c.name+", "+(tu?"top-up "+rp(a)+(b?" + bonus "+rp(b):"")+" berhasil ✅":"belanja "+rp(a)+" ✅")+"\nSisa saldo: *"+rp(c.bal)+"*\nTerima kasih 🙏 Sakti Box";
+    open('<h3>'+(tu?"Top-up berhasil":"Saldo terpotong")+' ✅</h3><p class="lb">'+esc(c.name)+' · sisa saldo <b>'+rp(c.bal)+'</b></p>'+wlink(c,m)+'<button class="go ot" id="vu" style="margin-bottom:6px">↩️ Salah input? Batalkan</button><button class="cx" id="cx">Selesai</button>');$("cx").onclick=function(){close();sel=null;render()};$("vu").onclick=function(){confirmVoid(t)}}
+  $("chg").onclick=function(){sel=null;render()}
+}
+function fillML(){var q=$("sq").value.trim().toLowerCase(),L=D.cs.filter(function(c){return !q||(c.name+" "+c.code+" "+(c.ph||"")).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return a.name.localeCompare(b.name)}).slice(0,8);
+  $("ml").innerHTML=L.length?L.map(function(c){return '<div class="mem" data-s="'+c.id+'"><div><b>'+esc(c.name)+'</b><small>'+c.code+'</small></div><div class="sd'+(c.bal<D.min?" lo":"")+'">'+rp(c.bal)+'</div></div>'}).join(""):'<div class="emp">'+(D.cs.length?"Member tidak ditemukan":"Belum ada member. Buka tab Member untuk menambah.")+'</div>';
+  $("ml").onclick=function(e){var m=e.target.closest("[data-s]");if(m){sel=m.dataset.s;render()}}}
+/* ---- Member ---- */
+function vM(){
+  var q=($("mq")||{}).value||"";
+  $("pg").innerHTML='<div class="card"><div class="fab"><input class="in" id="mq" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="🔍 Cari member" value="'+esc(q)+'"><button class="go" id="mn">+ Baru</button></div><div id="ml"></div></div>';
+  function fill(){var idl={};idleList().forEach(function(x){idl[x[0].id]=1});var s=$("mq").value.trim().toLowerCase(),L=D.cs.filter(function(c){return !s||(c.name+" "+c.code+" "+(c.ph||"")).toLowerCase().indexOf(s)>=0}).sort(function(a,b){return a.name.localeCompare(b.name)});
+    $("ml").innerHTML=L.length?L.map(function(c){return '<div class="mem" data-d="'+c.id+'"><div><b>'+esc(c.name)+' ›</b><small>'+c.code+' · '+esc(c.ph||"tanpa nomor")+(idl[c.id]?" · 😴 tidak aktif":"")+(c.uid?" · 🔗":"")+'</small></div><div class="sd'+(c.bal<D.min?" lo":"")+'">'+rp(c.bal)+'</div></div>'}).join(""):'<div class="emp">'+(D.cs.length?"Member tidak ditemukan":"Belum ada member")+'</div>'}
+  fill();$("mq").oninput=fill;$("mn").onclick=function(){form()};
+  $("ml").onclick=function(e){var m=e.target.closest("[data-d]");if(m)detail(m.dataset.d)}
+}
+function form(id){var c=id&&find(id);
+  open('<h3>'+(c?"Edit member":"Member baru")+'</h3><p class="lb">'+(c?c.code+" · saldo "+rp(c.bal)+". Koreksi saldo lewat Top-up/Belanja.":"Saldo awal diisi lewat top-up di tab Kasir.")+'</p><input class="in" id="fn" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Nama member" value="'+esc(c?c.name:"")+'"><input class="in" id="fp" type="tel" autocomplete="off" enterkeyhint="done" inputmode="tel" placeholder="Nomor WhatsApp (opsional)" value="'+esc(c?c.ph||"":"")+'"><button class="go" id="ok">Simpan</button><button class="cx" id="cx">Batal</button>'+(c?'<button class="cx" id="dl" style="color:var(--r);font-weight:700">🗑️ Hapus member</button>':''));
+  $("cx").onclick=close;
+  $("ok").onclick=function(){var n=$("fn").value.trim();if(!n){$("fn").focus();return}if(c){c.name=n;c.ph=$("fp").value.trim()}else D.cs.push({id:uid(),code:code(++D.seq),name:n,ph:$("fp").value.trim(),bal:0});save();close();render()};
+  if(c)$("dl").onclick=function(){var n=D.tx.filter(function(t){return t.cid===id}).length;open('<h3>Hapus '+esc(c.name)+'?</h3><p class="lb">'+(c.bal>0?"Masih ada saldo <b>"+rp(c.bal)+"</b>. ":"")+'Riwayat ('+n+' transaksi) ikut terhapus dan tidak bisa dikembalikan. Sebaiknya Export dulu di tab Atur.</p><button class="go bl" id="ok">Ya, hapus</button><button class="cx" id="cx">Batal</button>');$("cx").onclick=close;$("ok").onclick=function(){D.cs=D.cs.filter(function(x){return x.id!==id});D.tx=D.tx.filter(function(t){return t.cid!==id});if(sel===id)sel=null;save();close();render()}}
+}
+function detail(id){var c=find(id),L=D.tx.filter(function(t){return t.cid===id}).sort(function(a,b){return b.t-a.t}),
+  m="*Kartu SaktiPay – "+c.name+"*\nKode: "+c.code+"\nSaldo: *"+rp(c.bal)+"*\n\n"+(L.length?L.filter(function(t){return !t.v}).slice(0,15).map(line).join("\n"):"Belum ada transaksi")+"\n\nTerima kasih 🙏 Sakti Box";
+  open('<div class="kt"><span class="cd">'+c.code+'</span><small>Saldo SaktiPay</small><div class="s">'+rp(c.bal)+'</div><div class="n">'+esc(c.name)+'</div></div>'+wlink(c,m).replace("Kirim ke WhatsApp","Bagikan kartu &amp; riwayat")+'<div class="r2"><button class="go ot" id="dk">▶ Kasir</button><button class="go ot" id="de">✏️ Edit</button></div><div class="r2" style="margin-top:8px"><button class="go ot" id="di">🖼️ Kartu gambar</button>'+(lastTx(id)?'<button class="go ot" id="vb">↩️ Batalkan terakhir</button>':'')+'</div><div class="r2" style="margin-top:8px"><button class="go ot" id="dm">📄 Mutasi</button><button class="go ot" id="dj">⚖️ Koreksi saldo</button></div>'+(c.uid?'<div class="pv" style="margin-top:10px">🔗 Tertaut ke akun pelanggan · <a href="#" id="du" style="color:var(--r)">lepas</a></div>':'')+'<h2 style="margin-top:16px">Riwayat</h2>'+(L.length?L.slice(0,30).map(function(t){return hr(t)}).join(""):'<div class="emp">Belum ada transaksi</div>')+'<button class="cx" id="cx">Tutup</button>');
+  $("cx").onclick=close;$("de").onclick=function(){form(id)};$("dm").onclick=function(){mutasi(id)};$("dj").onclick=function(){koreksi(id)};if($("du"))$("du").onclick=function(e){e.preventDefault();var ou=c.uid;c.uid="";save();try{SB.setWallet(ou,{ok:0,err:"Tautan dilepas oleh admin"})}catch(x){}detail(id)};$("dk").onclick=function(){sel=id;tab="k";close();render()};$("di").onclick=function(){showCard(c)};if($("vb"))$("vb").onclick=function(){confirmVoid(lastTx(id))}}
+/* ---- Laporan ---- */
+function vL(){
+  var now=Date.now(),from=rng==="d"?sod(now):rng==="w"?sod(now-6*864e5):new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime(),
+  L=D.tx.filter(function(t){return t.t>=from&&!t.v}),tu=0,bo=0,bl=0;L.forEach(function(t){if(t.type==="topup"){tu+=t.amt;bo+=t.bonus||0}else if(t.type==="belanja")bl+=t.amt});
+  var low=D.cs.filter(function(c){return c.bal<D.min}).sort(function(a,b){return a.bal-b.bal}),days=[],mx=1,ag={},lbl=rng==="d"?"Hari ini":rng==="w"?"7 hari terakhir":"Bulan ini";
+  for(var i=6;i>=0;i--){var s0=sod(now-i*864e5),e0=s0+864e5,b2=0,t2=0;D.tx.forEach(function(t){if(!t.v&&t.t>=s0&&t.t<e0){if(t.type==="topup")t2+=t.amt;else if(t.type==="belanja")b2+=t.amt}});days.push([s0,t2,b2]);mx=Math.max(mx,t2,b2)}
+  L.forEach(function(t){if(t.type==="belanja"){ag[t.cid]=ag[t.cid]||{a:0,n:0};ag[t.cid].a+=t.amt;ag[t.cid].n++}});
+  var top=Object.keys(ag).map(function(k){return [find(k),ag[k]]}).filter(function(x){return x[0]}).sort(function(a,b){return b[1].a-a[1].a}).slice(0,5),tb=0;D.cs.forEach(function(c){tb+=c.bal});
+  var rk="*Rekap SaktiPay – "+lbl+"*\nTop-up masuk: "+rp(tu)+"\nBonus diberikan: "+rp(bo)+"\nBelanja: "+rp(bl)+"\nTransaksi: "+L.length+"\nSaldo beredar: "+rp(tb)+(top.length?"\n\nMember paling aktif:\n"+top.slice(0,3).map(function(x,i){return (i+1)+". "+x[0].name+" – "+rp(x[1].a)}).join("\n"):"");
+  $("pg").innerHTML='<div class="card"><div class="pg" id="pgr"><button data-r="d" class="'+(rng==="d"?"on":"")+'">Hari ini</button><button data-r="w" class="'+(rng==="w"?"on":"")+'">7 hari</button><button data-r="b" class="'+(rng==="b"?"on":"")+'">Bulan ini</button></div><div class="st"><div><small>Top-up masuk</small><b>'+rp(tu)+'</b></div><div><small>Belanja</small><b>'+rp(bl)+'</b></div><div><small>Bonus diberikan</small><b>'+rp(bo)+'</b></div><div><small>Transaksi</small><b>'+L.length+'</b></div></div><a class="go wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(rk)+'">📤 Bagikan rekap ke WhatsApp</a></div>'+
+  '<div class="card"><h2>📈 7 hari terakhir</h2><div style="display:flex;gap:6px;align-items:flex-end">'+days.map(function(d){return '<div style="flex:1;text-align:center"><div style="display:flex;gap:2px;align-items:flex-end;height:96px;justify-content:center"><i style="width:40%;background:var(--g);border-radius:4px 4px 0 0;height:'+Math.round(d[1]/mx*100)+'%;min-height:2px"></i><i style="width:40%;background:var(--r);border-radius:4px 4px 0 0;height:'+Math.round(d[2]/mx*100)+'%;min-height:2px"></i></div><small style="font-size:11px;color:var(--m)">'+["Mg","Sn","Sl","Rb","Km","Jm","Sb"][new Date(d[0]).getDay()]+'</small></div>'}).join("")+'</div><p style="font-size:12px;color:var(--m);margin-top:6px">🟩 Top-up · 🟥 Belanja</p></div>'+
+  '<div class="card"><h2>🏆 Member paling aktif · '+lbl+'</h2>'+(top.length?top.map(function(x){return '<div class="mem" data-d="'+x[0].id+'"><div><b>'+esc(x[0].name)+'</b><small>'+x[1].n+'× belanja</small></div><div class="sd">'+rp(x[1].a)+'</div></div>'}).join(""):'<div class="emp">Belum ada belanja</div>')+'</div>'+
+  '<div class="card"><h2>⚠️ Saldo menipis (&lt; '+rp(D.min)+')</h2>'+(low.length?'<button class="go ot" id="rm" style="margin-bottom:10px">📣 Kirim pengingat top-up ('+low.length+')</button>'+low.map(function(c){return '<div class="mem" data-d="'+c.id+'"><div><b>'+esc(c.name)+'</b><small>'+c.code+'</small></div><div class="sd lo">'+rp(c.bal)+'</div></div>'}).join(""):'<div class="emp">Semua saldo aman 👍</div>')+'</div>'+
+  kasCard()+idleCard()+'<div class="card"><h2>Riwayat</h2>'+rows(L.sort(function(a,b){return b.t-a.t}).slice(0,40))+'</div>';
+  if($("rm"))$("rm").onclick=remind;kasBind();
+  $("pgr").onclick=function(e){var b=e.target.closest("[data-r]");if(b){rng=b.dataset.r;render()}};
+  $("pg").onclick=function(e){var m=e.target.closest("[data-d]");if(m)detail(m.dataset.d)}
+}
+/* ---- Atur ---- */
+function vA(){
+  $("pg").innerHTML='<div class="card"><h2>🎁 Bonus top-up</h2><p style="color:var(--m);font-size:13px;margin-bottom:10px">Bonus otomatis ditambahkan ke saldo saat top-up mencapai nominal minimum. Kosongkan nominal untuk menonaktifkan.</p>'+D.tiers.map(function(t,i){return '<div class="r2"><input class="in" data-i="'+i+'" data-k="0" type="number" inputmode="numeric" placeholder="Minimal top-up" value="'+(t[0]||"")+'"><input class="in" data-i="'+i+'" data-k="1" type="number" inputmode="numeric" placeholder="Bonus %" value="'+(t[1]||"")+'"></div>'}).join("")+'<h2 style="margin-top:6px">Batas saldo menipis</h2><input class="in" id="mn" type="number" inputmode="numeric" value="'+D.min+'"><h2 style="margin-top:6px">Member dianggap tidak aktif setelah (hari)</h2><input class="in" id="id2" type="number" inputmode="numeric" value="'+D.idle+'"><button class="go" id="sv">Simpan pengaturan</button></div>'+
+  '<div class="card"><h2>🔒 PIN kunci</h2><p style="color:var(--m);font-size:13px;margin-bottom:10px">'+(D.pin?"PIN aktif. Halaman terkunci otomatis setelah ditinggal 1 menit. ":"Lindungi data saldo di perangkat ini. ")+'PIN hanya mengunci tampilan, bukan enkripsi data.</p><input class="in" id="np" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN baru (4–6 angka)"><button class="go" id="sp">'+(D.pin?"Ganti PIN":"Aktifkan PIN")+'</button>'+(D.pin?'<button class="go ot" id="kn" style="margin-top:8px">🔒 Kunci sekarang</button><button class="cx" id="hp2" style="color:var(--r)">Hapus PIN</button>':'')+'</div>'+
+  '<div class="card"><h2>💾 Cadangan data</h2><p style="color:var(--m);font-size:13px;margin-bottom:10px">'+D.cs.length+' member · '+D.tx.length+' transaksi. Data tersimpan di perangkat ini. Export berupa teks yang bisa disalin atau dikirim lewat WhatsApp.</p><button class="go" id="bx">📤 Export (teks)</button><button class="go ot" id="bi" style="margin-top:8px">📥 Import (tempel teks)</button><button class="go ot" id="cv" style="margin-top:8px">📊 Ekspor CSV transaksi</button><button class="go ot" id="cm" style="margin-top:8px">👥 Ekspor CSV member</button></div>'+
+  '<div class="card"><h2>⚡ Potong saldo otomatis</h2><p style="color:var(--m);font-size:13px;margin-bottom:10px">Pesanan SaktiPay dari pelanggan yang <b>akunnya sudah tertaut</b> ke member dan saldonya cukup langsung dipotong saat Admin terbuka. Aktifkan hanya di satu perangkat agar tidak terpotong dua kali. Tautan dibuat otomatis saat kamu pertama kali memotong saldo pesanan pelanggan, atau lewat Pilih member.</p><button class="go'+(D.auto?'':' ot')+'" id="au">'+(D.auto?"⚡ AKTIF · ketuk untuk matikan":"Mati · ketuk untuk aktifkan")+'</button></div>';
+  $("sv").onclick=function(){var T=[[0,0],[0,0],[0,0]];$("pg").querySelectorAll("[data-i]").forEach(function(e){T[+e.dataset.i][+e.dataset.k]=+e.value||0});D.tiers=T.sort(function(a,b){return a[0]-b[0]});D.min=+$("mn").value||0;D.idle=Math.max(1,+$("id2").value||30);save();this.textContent="Tersimpan ✅";setTimeout(vA,900)};
+  $("sp").onclick=function(){var v=$("np").value.trim();if(!/^\d{4,6}$/.test(v)){$("np").focus();this.textContent="PIN harus 4–6 angka";return}D.pin=hsh(v);save();vA()};
+  if($("kn")){$("kn").onclick=lock;$("hp2").onclick=function(){D.pin="";save();vA()}}
+  $("bx").onclick=exportT;$("bi").onclick=importT;$("cv").onclick=function(){csvTx(D.tx)};$("cm").onclick=csvMem;$("au").onclick=function(){D.auto=D.auto?0:1;save();vA();if(D.auto)autoPay()}
+}
+/* ---- Tutup kas, tidak aktif, mutasi, koreksi, CSV ---- */
+var kasDay="",mrng="a",BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function kasData(){var ds=kasDay||SB.ymd(new Date()),p=ds.split("-"),s0=new Date(+p[0],p[1]-1,+p[2]).getTime(),e0=s0+864e5,tu=0,bo=0,bl=0,kr=0,n=0,tb=0;
+  D.tx.forEach(function(t){if(t.v||t.t<s0||t.t>=e0)return;n++;if(t.type==="topup"){tu+=t.amt;bo+=t.bonus||0}else if(t.type==="belanja")bl+=t.amt;else kr+=t.amt});
+  D.cs.forEach(function(c){tb+=c.bal});return {ds:ds,tu:tu,bo:bo,bl:bl,kr:kr,n:n,tb:tb}}
+function kasCard(){var k=kasData(),p=k.ds.split("-"),lb=(+p[2])+" "+BLN[+p[1]-1]+" "+p[0],
+  m="*Tutup kas SaktiPay – "+lb+"*\nTop-up masuk (uang diterima): "+rp(k.tu)+"\nBonus diberikan: "+rp(k.bo)+"\nBelanja dari saldo: "+rp(k.bl)+(k.kr?"\nKoreksi saldo: "+(k.kr>0?"+":"−")+rp(Math.abs(k.kr)):"")+"\nJumlah transaksi: "+k.n+"\nSaldo beredar (kewajiban ke member): "+rp(k.tb);
+  return '<div class="card"><h2>🧾 Tutup kas harian</h2><input class="in" type="date" id="kd" value="'+k.ds+'"><div class="st"><div><small>Top-up masuk</small><b>'+rp(k.tu)+'</b></div><div><small>Belanja dari saldo</small><b>'+rp(k.bl)+'</b></div><div><small>Bonus diberikan</small><b>'+rp(k.bo)+'</b></div><div><small>Saldo beredar</small><b>'+rp(k.tb)+'</b></div></div><input class="in" id="kc" type="number" inputmode="numeric" placeholder="Uang diterima yang terhitung (Rp)"><div class="pv" id="ks" style="display:none"></div><a class="go wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(m)+'">📤 Bagikan tutup kas</a></div>'}
+function kasBind(){var kd=$("kd");if(kd)kd.onchange=function(){if(this.value){kasDay=this.value;render()}};var kc=$("kc");if(kc)kc.oninput=function(){var e=$("ks");if(!this.value){e.style.display="none";return}var k=kasData(),d=(+this.value||0)-k.tu;e.style.display="block";e.className="pv"+(d===0?"":" er");e.textContent=d===0?"Pas ✅ sama dengan top-up tanggal ini":(d>0?"Lebih ":"Kurang ")+rp(Math.abs(d))+" dibanding top-up "+rp(k.tu)}}
+function idleList(){var lim=Date.now()-(D.idle||30)*864e5,out=[];D.cs.forEach(function(c){var l=0;D.tx.forEach(function(t){if(t.cid===c.id&&!t.v&&t.type!=="koreksi"&&t.t>l)l=t.t});if(l&&l<lim)out.push([c,l])});return out.sort(function(a,b){return a[1]-b[1]})}
+function idleCard(){var L=idleList();
+  return '<div class="card"><h2>😴 Member tidak aktif (&gt; '+(D.idle||30)+' hari)</h2>'+(L.length?L.slice(0,12).map(function(x){var c=x[0],dy=Math.floor((Date.now()-x[1])/864e5),m="Halo "+c.name+", sudah lama nih tidak belanja sayur racik 🥬"+(c.bal>0?" Saldo SaktiPay kamu masih "+rp(c.bal)+".":" Yuk top-up SaktiPay"+(tierTxt()?" ("+tierTxt()+")":"")+".")+" Pesan lagi yuk! 🙏 Sakti Box";
+    return '<div class="h"><div><b>'+esc(c.name)+'</b><small>'+dy+' hari tanpa transaksi · saldo '+rp(c.bal)+'</small></div>'+(c.ph?'<a class="go wa" style="width:auto;padding:8px 16px;font-size:14px;margin:0" target="_blank" rel="noopener" href="https://wa.me/'+wa(c.ph)+'?text='+encodeURIComponent(m)+'">Ajak</a>':'<small>Tanpa WA</small>')+'</div>'}).join("")+(L.length>12?'<p class="lb" style="margin:8px 0 0">+'+(L.length-12)+' member lainnya</p>':''):'<div class="emp">Semua member aktif 👍</div>')+'</div>'}
+function mutasi(id){var c=find(id);if(!c)return;var now=Date.now(),from=mrng==="b"?new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime():mrng==="m"?now-30*864e5:0,
+  L=D.tx.filter(function(t){return t.cid===id&&!t.v&&t.t>=from}).sort(function(a,b){return a.t-b.t}),tu=0,bo=0,bl=0;
+  L.forEach(function(t){if(t.type==="topup"){tu+=t.amt;bo+=t.bonus||0}else if(t.type==="belanja")bl+=t.amt});
+  var lbl=mrng==="b"?"bulan ini":mrng==="m"?"30 hari terakhir":"semua",
+  m="*Mutasi SaktiPay – "+c.name+"* ("+c.code+")\nPeriode: "+lbl+"\n\n"+(L.length?L.slice(-40).map(line).join("\n"):"Belum ada transaksi")+"\n\nTop-up: "+rp(tu)+" · Bonus: "+rp(bo)+" · Belanja: "+rp(bl)+"\nSaldo saat ini: *"+rp(c.bal)+"*\nTerima kasih 🙏 Sakti Box";
+  open('<h3>Mutasi '+esc(c.name)+'</h3><p class="lb">'+c.code+' · saldo '+rp(c.bal)+'</p><div class="pg" id="mr"><button data-mr="b" class="'+(mrng==="b"?"on":"")+'">Bulan ini</button><button data-mr="m" class="'+(mrng==="m"?"on":"")+'">30 hari</button><button data-mr="a" class="'+(mrng==="a"?"on":"")+'">Semua</button></div><div class="st"><div><small>Top-up</small><b>'+rp(tu)+'</b></div><div><small>Belanja</small><b>'+rp(bl)+'</b></div></div>'+(c.ph?wlink(c,m).replace("Kirim ke WhatsApp","📤 Kirim mutasi ke member"):'')+'<button class="go ot" id="mc" style="margin-bottom:8px">📊 Ekspor CSV</button>'+(L.length?L.slice().reverse().slice(0,60).map(function(t){return hr(t)}).join(""):'<div class="emp">Belum ada transaksi</div>')+'<button class="cx" id="cx">Tutup</button>');
+  $("cx").onclick=close;$("mc").onclick=function(){csvTx(L)};$("pan").onclick=function(e){var b=e.target.closest("[data-mr]");if(b){mrng=b.dataset.mr;mutasi(id)}}}
+function koreksi(id){var c=find(id),sg=1;if(!c)return;
+  open('<h3>Koreksi saldo</h3><p class="lb">'+esc(c.name)+' · saldo sekarang <b>'+rp(c.bal)+'</b>. Hanya untuk memperbaiki salah catat, bukan top-up atau belanja. Alasan wajib dan tercatat di log.</p><div class="seg"><button id="kp" class="on">➕ Tambah</button><button id="km" class="bl">➖ Kurangi</button></div><input class="in" id="ka" type="number" inputmode="numeric" min="0" placeholder="Jumlah (Rp)"><input class="in" id="kr" autocomplete="off" placeholder="Alasan koreksi (wajib)"><div class="pv" id="kv">Isi jumlah dan alasan</div><button class="go" id="ok" disabled>Simpan koreksi</button><button class="cx" id="cx">Batal</button>');
+  function pv(){var a=Math.round(+$("ka").value||0),r=$("kr").value.trim(),nb=c.bal+sg*a,bad=a<=0||!r||nb<0;$("kp").className=sg>0?"on":"";$("km").className="bl"+(sg<0?" on":"");$("kv").className="pv"+(nb<0?" er":"");$("kv").innerHTML=nb<0?"Saldo tidak boleh negatif":"Saldo setelah koreksi: <b>"+rp(nb)+"</b>"+(r?"":" · isi alasan");$("ok").disabled=bad}
+  $("kp").onclick=function(){sg=1;pv()};$("km").onclick=function(){sg=-1;pv()};$("ka").oninput=pv;$("kr").oninput=pv;$("cx").onclick=close;pv();
+  $("ok").onclick=function(){var a=Math.round(+$("ka").value||0),r=$("kr").value.trim();if(a<=0||!r||c.bal+sg*a<0)return;c.bal+=sg*a;D.tx.push({id:uid(),cid:c.id,type:"koreksi",amt:sg*a,bonus:0,note:r,t:Date.now(),after:c.bal});try{SB.log("SaktiPay koreksi saldo "+(sg>0?"+":"−")+rp(a)+" · "+c.name+" · "+r)}catch(e){}save();close();render();detail(id)}}
+function csvq(v){v=String(v==null?"":v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csvDown(name,rows){var txt="\ufeff"+rows.map(function(r){return r.map(csvq).join(",")}).join("\r\n"),b=new Blob([txt],{type:"text/csv;charset=utf-8"});
+  SB.saveFile(name,b).then(function(r){SB.toast(r==="declined"?"Dibatalkan":"✅ "+name+" tersimpan")}).catch(function(e){SB.toast((e&&e.message)||"Gagal menyimpan")})}
+function csvTx(L){var rows=[["Tanggal","Jam","Kode","Nama","Jenis","Jumlah","Bonus","Saldo setelah","Catatan","Status"]];
+  L.slice().sort(function(a,b){return a.t-b.t}).forEach(function(t){var c=find(t.cid),d=new Date(t.t);rows.push([SB.ymd(d),("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),c?c.code:"",c?c.name:"(dihapus)",t.type==="topup"?"Top-up":t.type==="koreksi"?"Koreksi":"Belanja",t.amt,t.bonus||0,t.after,t.note||"",t.v?"Dibatalkan":"Sah"])});
+  csvDown("saktipay-transaksi-"+SB.ymd(new Date())+".csv",rows)}
+function csvMem(){var rows=[["Kode","Nama","WhatsApp","Saldo","Transaksi terakhir","Tertaut akun"]];
+  D.cs.slice().sort(function(a,b){return a.code<b.code?-1:1}).forEach(function(c){var l=0;D.tx.forEach(function(t){if(t.cid===c.id&&!t.v&&t.t>l)l=t.t});rows.push([c.code,c.name,c.ph||"",c.bal,l?SB.ymd(new Date(l)):"",c.uid?"Ya":"Tidak"])});
+  csvDown("saktipay-member-"+SB.ymd(new Date())+".csv",rows)}
+/* ---- Cadangan teks ---- */
+function b64e(u){var s="";for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function pack(){
+  var cd={};D.cs.forEach(function(c){cd[c.id]=c.code});
+  var o={v:2,c:D.cs.map(function(c){return [c.code,c.name,c.ph||"",c.bal,c.uid||""]}),x:D.tx.filter(function(t){return cd[t.cid]}).map(function(t){return [cd[t.cid],t.type==="topup"?"t":t.type==="koreksi"?"k":"b",t.amt,t.bonus||0,t.note||"",t.t,t.after,t.v?1:0]}),tr:D.tiers,mn:D.min,idle:D.idle},
+  u=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){try{var z=new Blob([u]).stream().pipeThrough(new CompressionStream("gzip"));return "SAKTIPAY-Z:"+b64e(new Uint8Array(await new Response(z).arrayBuffer()))}catch(e){}}
+  return "SAKTIPAY:"+b64e(u)}
+async function unpack(t){
+  t=String(t).replace(/\s+/g,"");var z=t.indexOf("SAKTIPAY-Z:")===0,u=b64d(t.slice(z?11:9));
+  if(z){var s=new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"));u=new Uint8Array(await new Response(s).arrayBuffer())}
+  var o=JSON.parse(new TextDecoder().decode(u));if(!o||!o.c)throw 0;return o}
+async function exportT(){
+  var t=await pack(),long=t.length>4000;
+  open('<h3>Export data</h3><p class="lb">'+D.cs.length+' member · '+D.tx.length+' transaksi. Salin teks di bawah dan simpan di tempat aman, atau kirim ke WhatsApp sendiri.</p><textarea class="in" id="et" readonly rows="6" style="font-size:16px;word-break:break-all">'+t+'</textarea><button class="go" id="cp">📋 Salin teks</button><a class="go wa" target="_blank" rel="noopener" style="margin-top:8px" href="https://wa.me/?text='+encodeURIComponent(t)+'">Kirim ke WhatsApp</a>'+(long?'<p class="lb" style="margin:10px 0 0">Data cukup panjang. Jika tombol WhatsApp gagal, gunakan Salin lalu tempel ke chat.</p>':'')+'<button class="cx" id="cx">Tutup</button>');
+  $("cx").onclick=close;
+  $("cp").onclick=async function(){var ta=$("et"),ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+    if(!ok){ta.focus();ta.select();ta.setSelectionRange(0,t.length+1);try{ok=document.execCommand("copy")}catch(e){}}
+    this.textContent=ok?"✅ Tersalin":"Tekan lama teks lalu pilih Salin"}}
+function importT(){
+  open('<h3>Import data</h3><p class="lb">Tempel teks hasil Export (diawali SAKTIPAY).</p><textarea class="in" id="it" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tempel teks di sini" style="font-size:16px"></textarea><div class="pv" id="im" style="display:none"></div><button class="go" id="rd">Baca data</button><button class="cx" id="cx">Batal</button>');
+  $("cx").onclick=close;
+  $("rd").onclick=async function(){var im=$("im");im.style.display="block";
+    try{var m=$("it").value.match(/SAKTIPAY(-Z)?:[A-Za-z0-9+\/=\s]+/);if(!m)throw 0;var o=await unpack(m[0]);
+      im.className="pv";im.innerHTML="Terbaca <b>"+o.c.length+" member</b> dan <b>"+(o.x||[]).length+" transaksi</b>. Data saat ini akan <b>diganti</b>.";
+      this.textContent="Ganti dengan data ini";this.className="go bl";this.onclick=function(){applyT(o);close();render()}
+    }catch(e){im.className="pv er";im.textContent="Teks tidak valid atau terpotong. Pastikan seluruh teks tersalin, mulai dari SAKTIPAY."}}}
+function applyT(o){var by={},cs=[],sq=0;
+  o.c.forEach(function(r){var m=String(r[0]).match(/(\d+)$/);if(m)sq=Math.max(sq,+m[1])});
+  o.c.forEach(function(r){var c={id:uid(),code:r[0]||code(++sq),name:r[1],ph:r[2],bal:+r[3]||0,uid:r[4]||""};cs.push(c);by[c.code]=c});
+  D.cs=cs;D.tx=(o.x||[]).filter(function(r){return by[r[0]]}).map(function(r){return {id:uid(),cid:by[r[0]].id,type:r[1]==="t"?"topup":r[1]==="k"?"koreksi":"belanja",amt:r[2],bonus:r[3],note:r[4],t:r[5],after:r[6],v:r[7]?1:0}});
+  if(o.tr)D.tiers=o.tr;if(o.mn!=null)D.min=o.mn;if(o.idle)D.idle=o.idle;D.seq=sq;sel=null;save()}
+
+$("tb").onclick=function(e){var b=e.target.closest("button");if(b){tab=b.dataset.t;render()}};
+$("pg").addEventListener("click",function(e){var b=e.target.closest("[data-md]");if(b){mode=b.dataset.md;render()}});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},350)});
+$("sh").addEventListener("click",function(e){if(e.target===$("sh"))close()});
+$("lo").onclick=unlock;$("lp").onkeydown=function(e){if(e.key==="Enter")unlock()};
+var hid=0;document.addEventListener("visibilitychange",function(){if(document.hidden)hid=Date.now();else if(D.pin&&hid&&Date.now()-hid>60000)lock()});
+
+/* ---- Tersambung ke aplikasi pelanggan (saktibox.html) ---- */
+function d8(n){n=String(n||"").replace(/\D/g,"");return n.slice(-8)}
+function memberFor(uid,u){
+  var lk=D.cs.filter(function(x){return x.uid&&x.uid===uid})[0];if(lk)return lk;
+  var s=u&&u.sp;
+  if(s&&s.code){var c=D.cs.filter(function(x){return x.code===String(s.code).toUpperCase().trim()})[0];if(c)return c.ph&&d8(c.ph)&&d8(c.ph)===d8(s.ph)?c:null}
+  return null}
+function nameMember(nm){var n=String(nm||"").trim().toLowerCase();if(!n)return null;var L=D.cs.filter(function(c){var x=c.name.toLowerCase();return x===n||x.indexOf(n)>=0||n.indexOf(x)>=0});return L.length===1?L[0]:null}
+function osumK(it){var s=0;for(var k in it)s+=it[k].q*it[k].p;return s}
+function appOrders(){
+  var res=[],map=(window.SB&&SB.orders)||{},lim=Date.now()-45*864e5;
+  Object.keys(map).forEach(function(uid){var u=map[uid];(u.h||[]).forEach(function(h){
+    if(h.pay!=="SaktiPay"||(h.t||0)<lim)return;
+    var act=(h.days||[]).filter(function(d){return !d.x});if(!act.length)return;
+    var tot=0;act.forEach(function(d){tot+=osumK(d.it||h.items||{})});
+    res.push({oid:h.id,uid:uid,nm:h.nm||"(tanpa nama)",total:Math.round(tot*1000),days:act.map(function(d){return d.d}),t:h.t||0,m:memberFor(uid,u)||nameMember(h.nm),v:!!memberFor(uid,u)})})});
+  /* pesanan yang diinput manual di Rekap dengan pembayaran SaktiPay */
+  try{(JSON.parse(localStorage.getItem("sb_orders_v1")||"[]")||[]).forEach(function(o){
+    if(!o||o.src||o.ref||o.batal||!/saktipay/i.test(o.bayar||"")||!(o.total>0))return;
+    res.push({oid:o.id,uid:null,manual:1,nm:o.nama||"(tanpa nama)",total:Math.round(o.total),days:[],antar:o.antar||"",t:parseInt(String(o.id).replace(/\D/g,"").slice(0,13))||0,m:nameMember(o.nama)})})}catch(e){}
+  return res.sort(function(a,b){return b.t-a.t})}
+function fillInb(){
+  var b=$("inb");if(!b)return;
+  var L=appOrders().filter(function(o){return !D.paid[o.oid]});
+  if(!(window.SB&&(SB.mode==="cloud"||SB.mode==="local"))){b.innerHTML="";return}
+  var TL=tqList(),tqh=TL.length?'<div class="card"><h2>➕ Permintaan top-up menunggu konfirmasi</h2>'+TL.map(function(r){var a=Math.round(+r.q.a)||0,bn=bonus(a);return '<div class="mem" style="cursor:default;flex-wrap:wrap"><div><b>'+esc(r.c?r.c.name:r.nm)+'</b><small>'+esc(r.q.m||"")+' · '+(r.c?esc(r.c.code)+" · saldo "+rp(r.c.bal):"member belum tertaut")+(bn?' · bonus '+rp(bn):'')+'</small></div><div class="sd">'+rp(a)+'</div>'+(r.q.pf?'<div style="flex-basis:100%;margin-top:8px"><img data-pf="'+r.q.id+'" src="'+r.q.pf+'" alt="Bukti transfer" style="max-height:140px;max-width:100%;border-radius:10px;cursor:zoom-in"><small style="display:block;color:var(--m)">Bukti transfer — ketuk untuk memperbesar</small></div>':'')+'<div style="flex-basis:100%;display:flex;gap:8px;margin-top:8px">'+(r.c?'<button class="go" data-tqa="'+r.q.id+'">✅ Uang diterima — Konfirmasi</button>':'<span style="font-size:13px;color:var(--m)">Tautkan member dulu lewat pesanan aplikasi.</span>')+'<button class="go ot" style="flex:0 0 auto;width:auto;padding:0 16px" data-tqn="'+r.q.id+'">Tolak</button></div></div>'}).join("")+'</div>':"";
+  b.innerHTML=tqh+'<div class="card"><h2>📲 Pesanan SaktiPay menunggu konfirmasi</h2>'+(L.length?L.map(function(o){
+    var m=o.m,low=m&&m.bal<o.total;
+    return '<div class="mem" style="cursor:default;flex-wrap:wrap"><div><b>'+esc(o.nm)+'</b><small>'+(o.manual?'input manual di Rekap · '+esc(o.antar):o.days.length+' hari antar')+' · '+(m?esc(m.name)+" · saldo "+rp(m.bal):"member belum cocok")+'</small></div><div class="sd">'+rp(o.total)+'</div>'+
+      '<div style="flex-basis:100%;display:flex;gap:8px;margin-top:8px">'+(m?'<button class="go'+(low?' ot':'')+'" data-chg="'+o.oid+'" '+(low?'disabled':'')+'>'+(low?"Saldo kurang "+rp(o.total-m.bal):"Potong saldo")+'</button>':'<button class="go ot" data-pick="'+o.oid+'">Pilih member</button>')+'<button class="go ot" style="flex:0 0 auto;width:auto;padding:0 16px" data-skp="'+o.oid+'">Abaikan</button></div></div>'}).join(""):'<div class="emp">Tidak ada pesanan SaktiPay yang menunggu.</div>')+'</div>'}
+function tqBadge(){var n=0;try{n=tqList().length}catch(e){}var e=$("tqb");
+  if(!e){e=document.createElement("div");e.id="tqb";e.setAttribute("role","button");e.style.cssText="margin:10px 16px 0;padding:12px 14px;border-radius:14px;background:#fef3c7;color:#92400e;font-weight:700;font-size:14px;cursor:pointer;display:none";e.onclick=function(){tab="k";render()};$("pg").parentNode.insertBefore(e,$("pg"))}
+  e.style.display=n&&tab!=="k"?"block":"none";e.textContent="➕ "+n+" permintaan top-up pelanggan menunggu konfirmasi — ketuk untuk buka";
+  if(n>(tqBadge.last||0)){try{SB.toast("➕ Permintaan top-up baru dari pelanggan")}catch(x){}}tqBadge.last=n}
+function tqList(){var m=SB.orders||{},L=[];Object.keys(m).forEach(function(uid){var u=m[uid],q=u&&u.tq;if(!q||!q.id||D.paid["tq_"+q.id])return;L.push({uid:uid,q:q,nm:u.nm||"Pelanggan",c:memberFor(uid,u)})});return L}
+function tqAct(id,ok){var r=tqList().filter(function(x){return x.q.id===id})[0];
+  if(!r){try{SB.toast("Permintaan tidak ditemukan, muat ulang halaman")}catch(e){}fillInb();return}
+  if(!r.c){try{SB.toast("Member belum tertaut")}catch(e){}return}
+  var c=r.c,a=Math.round(+r.q.a)||0,b=0;
+  try{
+    if(ok){b=bonus(a);c.bal+=a+b;var t={id:uid(),cid:c.id,type:"topup",amt:a,bonus:b,note:"Top-up via aplikasi ("+(r.q.m||"")+")",t:Date.now(),after:c.bal};D.tx.push(t);try{SB.log("SaktiPay top up aplikasi "+rp(a)+(b?" (+bonus "+rp(b)+")":"")+" · "+c.name)}catch(e){}}
+    D.paid["tq_"+id]=1;c.tq={id:id,st:ok?"ok":"no"};if(!c.uid)c.uid=r.uid;save()
+  }catch(e){try{SB.toast("Gagal menyimpan: "+(e&&e.message||e))}catch(x){}return}
+  try{pubWallets()}catch(e){}
+  try{fillInb();render();tqBadge()}catch(e){}
+  if(ok){try{open('<h3>Top-up berhasil ✅</h3><p class="lb">'+esc(c.name)+' · +'+rp(a)+(b?' (bonus '+rp(b)+')':'')+' · saldo sekarang <b>'+rp(c.bal)+'</b></p><button class="cx" id="cx">Selesai</button>');$("cx").onclick=close}catch(e){}}
+  else{try{SB.toast("Permintaan top-up ditolak")}catch(e){}}}
+function chargeApp(oid,cid,silent){
+  var o=appOrders().filter(function(x){return x.oid===oid})[0],c=cid?find(cid):o&&o.m;if(!o||!c||D.paid[oid])return;
+  if(c.bal<o.total){return}
+  c.bal-=o.total;var t={id:uid(),cid:c.id,type:"belanja",amt:o.total,bonus:0,note:(o.manual?"Pesanan manual ":"Pesanan aplikasi ")+String(oid).slice(-6),t:Date.now(),after:c.bal};D.tx.push(t);D.paid[oid]=t.id;var nl=0;if(!o.manual&&o.uid&&!o.v&&!silent){D.cs.forEach(function(x){if(x.uid===o.uid)x.uid=""});c.uid=o.uid;nl=1}try{SB.log("SaktiPay potong saldo pesanan "+rp(o.total)+" · "+c.name+(silent?" (otomatis)":""))}catch(e){}save();
+  if(!o.manual)o.days.forEach(function(d){SB.setStatus(oid,d,o.uid,{u:o.uid,o:oid,d:d,pd:1})});
+  if(silent){var tt=0;D.cs.forEach(function(x){tt+=x.bal});$("tt").textContent=rp(tt);if(tab==="k")fillInb();try{SB.toast("✅ Saldo "+c.name+" dipotong otomatis "+rp(o.total))}catch(e){}return}
+  var m="*Struk SaktiPay*\nHalo "+c.name+", pesanan "+(o.manual?"":o.days.length+" hari antar ")+rp(o.total)+" sudah dibayar dengan saldo ✅\nSisa saldo: *"+rp(c.bal)+"*\nTerima kasih 🙏 Sakti Box";
+  open('<h3>Saldo terpotong ✅</h3><p class="lb">'+esc(c.name)+' · sisa saldo <b>'+rp(c.bal)+'</b></p>'+(nl?'<div class="pv">🔗 Akun pelanggan ini kini tertaut ke '+esc(c.name)+'. Pesanan SaktiPay berikutnya langsung cocok, dan saldo tampil di halaman pelanggan.</div>':'')+wlink(c,m)+'<button class="cx" id="cx">Selesai</button>');$("cx").onclick=function(){close();render()}}
+function pickMember(oid){
+  open('<h3>Pilih member</h3><p class="lb">Cocokkan pesanan ini dengan member SaktiPay. Akun pelanggan akan tertaut ke member ini.</p>'+D.cs.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(c){return '<div class="mem" data-pm="'+c.id+'"><div><b>'+esc(c.name)+'</b><small>'+c.code+'</small></div><div class="sd">'+rp(c.bal)+'</div></div>'}).join("")+'<button class="cx" id="cx">Batal</button>');
+  $("cx").onclick=close;$("pan").onclick=function(e){var m=e.target.closest("[data-pm]");if(m){close();chargeApp(oid,m.dataset.pm)}}}
+$("pg").addEventListener("click",function(e){var pz=e.target.closest("[data-pf]");if(pz){open('<h3>Bukti transfer</h3><img src="'+pz.src+'" alt="Bukti transfer" style="width:100%;border-radius:12px"><button class="cx" id="cx">Tutup</button>');$("cx").onclick=close;return}var q=e.target.closest("[data-tqa],[data-tqn]");if(q){tqAct(q.dataset.tqa||q.dataset.tqn,!!q.dataset.tqa);return}var t=e.target.closest("[data-chg],[data-skp],[data-pick]");if(!t)return;
+  if(t.dataset.chg)chargeApp(t.dataset.chg);else if(t.dataset.skp){D.paid[t.dataset.skp]="skip";save();fillInb()}else pickMember(t.dataset.pick)});
+/* Saldo & riwayat singkat dikirim ke pelanggan yang menautkan kodenya */
+function walObj(c){var L=D.tx.filter(function(t){return t.cid===c.id&&!t.v}).sort(function(a,b){return b.t-a.t}).slice(0,8).map(function(t){return {t:t.t,ty:t.type==="topup"?"t":t.type==="koreksi"?"k":"b",a:t.amt,bo:t.bonus||0,af:t.after}});return {ok:1,code:c.code,name:c.name,bal:c.bal,min:D.min,tr:D.tiers,tq:c.tq||null,tx:L}}
+function pubWallets(){
+  if(!(window.SB&&SB.db&&SB.admin))return;
+  var map=SB.orders||{},done={};
+  D.cs.forEach(function(c){if(c.uid){done[c.uid]=1;SB.setWallet(c.uid,walObj(c))}});
+  Object.keys(map).forEach(function(uid){if(done[uid])return;var s=map[uid]&&map[uid].sp;if(!s||!s.code)return;
+    var c=memberFor(uid,map[uid]);
+    if(!c){var ex=D.cs.filter(function(x){return x.code===String(s.code).toUpperCase().trim()})[0];
+      SB.setWallet(uid,{ok:0,err:!ex?"Kode member tidak ditemukan":!d8(ex.ph)?"Nomor WA member belum tercatat, hubungi admin":"Nomor WA tidak cocok dengan data member"});return}
+    SB.setWallet(uid,walObj(c))})}
+var autoBusy=0;
+function autoPay(){if(!D.auto||autoBusy||!(window.SB&&SB.admin&&SB.db))return;autoBusy=1;try{appOrders().forEach(function(o){if(o.manual||!o.v||D.paid[o.oid]||!o.m||o.m.bal<o.total)return;chargeApp(o.oid,null,true)})}catch(e){}autoBusy=0}
+if(window.SB)SB.watchOrders(function(){fillInb();tqBadge();pubWallets();autoPay()});
+window.addEventListener("storage",function(e){if(e.key==="sb_orders_v1")fillInb()});
+save();render();lock();
+})();
+</script>
+</body>
+</html>

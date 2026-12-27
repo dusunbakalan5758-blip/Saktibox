@@ -1,0 +1,2 @@
+/* Konfigurasi Firebase untuk situs sendiri (Vercel). Kunci web ini memang publik; keamanan data dijaga firestore.rules. */
+window.SB_FB={owner:"dusunbakalan5758@gmail.com",cfg:{apiKey:"AIzaSyA7pxYhOzNTC5eaaqWdJW9lzbjKnAMRzy0",authDomain:"saktibox-6dcd3.firebaseapp.com",projectId:"saktibox-6dcd3",storageBucket:"saktibox-6dcd3.firebasestorage.app",messagingSenderId:"833050995840",appId:"1:833050995840:web:a03608a33ee9d54c0d4a65"}};

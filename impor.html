@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impor data · Sakti Box</title>
+<script>try{localStorage.removeItem("sb_adm_br")}catch(e){}</script>
+<script src="sb-fb.js"></script>
+<script src="sb-sync.js"></script>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f8f6;color:#111;padding:16px}main{max-width:520px;margin:0 auto}h1{font-size:20px}.c{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}button{width:100%;padding:14px;border:0;border-radius:12px;background:#16a34a;color:#fff;font:700 16px system-ui;margin-top:8px}button:disabled{opacity:.5}input[type=file]{width:100%;padding:8px 0}#log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;max-height:40vh;overflow:auto}</style></head>
+<body><main>
+<h1>📥 Impor data awal ke Firebase</h1>
+<div class="c">Pilih file <b>sakti-box-data.json</b> (dari Claude). Isinya menu, harga, pengaturan, dan data admin. File ini pribadi, jangan diunggah ke GitHub.
+<input type="file" id="f" accept=".json,application/json">
+<label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="ow"> Timpa data yang sudah ada di Firebase</label>
+<button id="go" disabled>Mulai impor</button></div>
+<div class="c"><div id="log">Menunggu file…</div></div>
+</main>
+<script>
+var DATA=null,$=function(i){return document.getElementById(i)};
+function L(t){$("log").textContent+="\n"+t;$("log").scrollTop=1e9}
+$("f").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{DATA=JSON.parse(r.result).docs;var n=Object.keys(DATA).length;$("log").textContent="File dibaca: "+n+" dokumen.";$("go").disabled=!SB.admin||!SB.owner;if(!SB.owner)L("⚠️ Masuk dulu sebagai pemilik.")}catch(e){$("log").textContent="File tidak valid: "+e.message}};r.readAsText(f)};
+$("go").onclick=async function(){
+  if(!DATA||!SB.db||!SB.owner)return;this.disabled=true;var ks=Object.keys(DATA),ok=0,sk=0,er=0,ow=$("ow").checked;
+  for(var i=0;i<ks.length;i++){var p=ks[i];
+    try{var ref=SB.db.doc(p);
+      if(!ow){var s=await ref.get();if(s.exists){sk++;continue}}
+      await ref.set(DATA[p]);ok++}
+    catch(e){er++;L("Gagal "+p+": "+(e&&e.message||e))}
+    if(i%10==9)L("…"+(i+1)+"/"+ks.length)}
+  L("\nSelesai. Masuk: "+ok+" · dilewati (sudah ada): "+sk+" · gagal: "+er);
+};
+SB.guard("impor");
+</script></body></html>

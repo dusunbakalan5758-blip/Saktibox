@@ -1,0 +1,98 @@
+rules_version = '2';
+// Sakti Box - aturan keamanan Firestore
+// Admin pusat = akun Google pemilik (email di bawah). Mitra = akun Google yang didaftarkan
+// pusat di admin/mitraacc dan hanya boleh menulis data cabangnya (id berakhiran __<cabang>).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed() { return request.auth != null; }
+    function anon() { return request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    function owner() {
+      return signed()
+        && request.auth.token.email == 'dusunbakalan5758@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function accDoc() { return /databases/$(database)/documents/admin/mitraacc; }
+    function isMitra() {
+      return signed() && !anon() && exists(accDoc()) && (request.auth.uid in get(accDoc()).data.m);
+    }
+    function mitraBr() { return get(accDoc()).data.m[request.auth.uid].br; }
+    function isAdmin() { return owner() || isMitra(); }
+    function self(uid) { return signed() && request.auth.uid == uid; }
+    // id dokumen milik cabang mitra: "<nama>__<cabang>" atau "<nama>__<cabang>~<sisa>"
+    function ownBranch(id) { return isMitra() && id.matches('[^~]*__' + mitraBr() + '(~.*)?'); }
+
+    // Pengaturan, menu, stok, dsb. Semua yang masuk (termasuk pelanggan anonim) boleh membaca.
+    match /config/{id} {
+      allow read: if signed();
+      allow write: if owner() || ownBranch(id);
+    }
+
+    // Data admin. Mitra hanya boleh membaca daftar mitra, pengaturan bahan baku, dan dokumen cabangnya.
+    match /admin/{id} {
+      allow read: if owner()
+        || (isMitra() && (id == 'mitraacc' || id == 'bahancfg' || ownBranch(id)));
+      allow write: if owner() || ownBranch(id);
+    }
+    // Permintaan akses mitra: akun Google yang sudah masuk hanya boleh menambahkan permintaannya sendiri.
+    match /admin/mitrareq {
+      allow read: if owner();
+      allow write: if owner()
+        || (signed() && !anon()
+            && request.resource.data.keys().hasOnly(['r', 't'])
+            && (resource == null
+                ? request.resource.data.r.keys().hasOnly([request.auth.uid])
+                : request.resource.data.r.diff(resource.data.r).affectedKeys().hasOnly([request.auth.uid])));
+    }
+
+    // Pesanan pelanggan: satu dokumen per pelanggan, hanya pemiliknya yang boleh membaca/menulis.
+    match /orders/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow write: if isAdmin() || self(uid);
+    }
+    // Status pesanan: semua yang masuk boleh membaca, hanya admin yang menulis.
+    match /status/{id} {
+      allow read: if signed();
+      allow write: if isAdmin();
+    }
+    // SaktiPay
+    match /wallet/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow write: if owner();
+    }
+    match /bonus/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow write: if isAdmin();
+    }
+    match /reviews/{uid} {
+      allow read: if signed();
+      allow write: if isAdmin() || self(uid);
+    }
+    match /rdsold/{uid} {
+      allow read: if signed();
+      allow write: if isAdmin() || self(uid);
+    }
+    match /staff/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow write: if isAdmin() || self(uid);
+    }
+    match /attend/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow write: if isAdmin() || self(uid);
+    }
+    // Foto menu
+    match /mimg/{id} {
+      allow read: if signed();
+      allow write: if isAdmin();
+    }
+    // Sisa data lama
+    match /promos/{id} {
+      allow read: if signed();
+      allow write: if owner();
+    }
+    // Preferensi pribadi pelanggan (favorit, alamat tersimpan)
+    match /data/users/{uid}/{doc} {
+      allow read, write: if self(uid);
+    }
+  }
+}

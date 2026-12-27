@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Absen Sakti Box</title>
+<script>try{var t=localStorage.getItem("sb_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="sb-fb.js"></script>
+<script src="sb-sync.js"></script>
+<style>
+:root{--g:#16a34a;--gd:#0f7a37;--gl:#e8f7ee;--k:#111;--m:#6b7280;--l:#e5e7eb;--bg:#f6f8f6;--sf:#fff;--rl:#fee2e2;--rd:#dc2626;--wl:#fef3c7;--wd:#b45309;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gd:#86efac;--gl:#10321d;--k:#f3f4f6;--m:#9ca3af;--l:#2a352e;--bg:#0d1210;--sf:#17201b;--rl:#3b1616;--rd:#f87171;--wl:#3a2f0b;--wd:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--gd:#86efac;--gl:#10321d;--k:#f3f4f6;--m:#9ca3af;--l:#2a352e;--bg:#0d1210;--sf:#17201b;--rl:#3b1616;--rd:#f87171;--wl:#3a2f0b;--wd:#fbbf24;color-scheme:dark;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--k);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:560px;margin:0 auto;padding-block:14px 80px}
+h1{font-size:22px;margin:6px 0 2px}h2{font-size:16px;margin:18px 0 8px}small,.mut{color:var(--m);font-size:12.5px}
+.card{background:var(--sf);border:1px solid var(--l);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:var(--g);color:#fff;font:inherit;font-weight:800;font-size:17px;text-align:center;cursor:pointer}
+.btn.o{background:var(--gl);color:var(--gd);font-size:15px;padding:12px}.btn.r{background:var(--rl);color:var(--rd)}
+.btn:disabled{opacity:.5}
+.clk{text-align:center;font-size:44px;font-weight:800;letter-spacing:1px;margin:2px 0}
+.bd{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--gl);color:var(--gd)}
+.bd.w{background:var(--wl);color:var(--wd)}.bd.e{background:var(--rl);color:var(--rd)}
+.h{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--l)}.h:last-child{border:0}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st div{background:var(--gl);border-radius:12px;padding:10px}.st b{display:block;font-size:17px;color:var(--gd)}
+input,select{width:100%;padding:12px;border:1px solid var(--l);border-radius:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--k);margin-top:6px}
+code{background:var(--gl);color:var(--gd);padding:3px 8px;border-radius:8px;font-size:13px;word-break:break-all}
+</style></head>
+<body>
+<main>
+<h1>🕒 Absen Sakti Box</h1>
+<small id="sub">Memeriksa akses…</small>
+<div id="v"></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var HR=["Min","Sen","Sel","Rab","Kam","Jum","Sab"],BL=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+var P2=function(n){return ("0"+n).slice(-2)};
+/* Waktu WIB. Dipakai jam server bila bisa dibaca, supaya jam HP yang salah tidak memengaruhi absen. */
+var OFF=0,SRC="dev";
+function now(){return Date.now()+OFF}
+function wib(ms){return new Date(ms+7*36e5)}
+function ymd(ms){var d=wib(ms);return d.getUTCFullYear()+"-"+P2(d.getUTCMonth()+1)+"-"+P2(d.getUTCDate())}
+function hm(ms){var d=wib(ms);return P2(d.getUTCHours())+":"+P2(d.getUTCMinutes())}
+function lab(k){var p=k.split("-"),x=new Date(Date.UTC(+p[0],p[1]-1,+p[2]));return HR[x.getUTCDay()]+", "+(+p[2])+" "+BL[p[1]-1]}
+var STF=null,ATT={d:{}},ERR="",BUSY=0;
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function syncTime(){
+  return new Promise(function(res){
+    var done=false,t=setTimeout(function(){if(!done){done=true;res()}},3500);
+    try{fetch(location.href.split("#")[0],{method:"HEAD",cache:"no-store"}).then(function(r){
+      var h=r.headers.get("date"),t1=Date.now();if(h){var s=new Date(h).getTime();if(s>0){OFF=s-t1;SRC="srv"}}
+      if(!done){done=true;clearTimeout(t);res()}}).catch(function(){if(!done){done=true;clearTimeout(t);res()}})}
+    catch(e){if(!done){done=true;clearTimeout(t);res()}}})}
+function dur(a,b){var m=Math.max(0,Math.round((b-a)/60000));return Math.floor(m/60)+" j "+P2(m%60)+" m"}
+function draw(){
+  var v=$("v");
+  if(SB.mode==="local"||!SB.db){v.innerHTML='<div class="card">Halaman ini hanya aktif saat tersambung online. Buka dari tautan Sakti Box dengan akunmu.</div>';return}
+  if(!SB.uid){v.innerHTML='<div class="card">Masuk dulu dengan akunmu, lalu buka halaman ini lagi.</div>';return}
+  if(!STF){v.innerHTML='<div class="card"><b>Akunmu belum terdaftar sebagai karyawan.</b><p class="mut">Kirim ID ini ke admin Sakti Box supaya didaftarkan:</p><p><code>'+esc(SB.uid)+'</code></p><button class="btn o" id="cp">📋 Salin ID</button>'+(ERR?'<p class="mut">'+esc(ERR)+'</p>':'')+'</div>';
+    var b=$("cp");if(b)b.onclick=function(){try{navigator.clipboard.writeText(SB.uid).then(function(){SB.toast("ID disalin")},function(){SB.toast(SB.uid)})}catch(e){SB.toast(SB.uid)}};return}
+  $("sub").textContent="Halo "+(STF.n||"karyawan");
+  var t=now(),td=ymd(t),D=ATT.d||{},r=D[td]||{},h="";
+  h+='<div class="card"><div class="clk" id="clk">'+hm(t)+'</div><div style="text-align:center"><small>'+esc(lab(td))+' · WIB · jam '+(SRC==="srv"?"server":"HP (tidak terverifikasi)")+'</small></div>';
+  if(r.st&&r.st!=="hadir"){h+='<p style="text-align:center"><span class="bd '+(r.q?"w":"")+'">'+esc(r.st)+(r.q?" · menunggu persetujuan admin":"")+'</span></p>'}
+  else if(!r.i){h+='<button class="btn" id="in" style="margin-top:10px"'+(BUSY?" disabled":"")+'>✅ Masuk kerja</button>'}
+  else if(!r.o){h+='<p style="text-align:center;margin:8px 0">Masuk pukul <b>'+hm(r.i)+'</b> · sudah <b>'+dur(r.i,t)+'</b></p><input id="nt" placeholder="Catatan pulang (opsional, mis. lembur)"><button class="btn r" id="out" style="margin-top:10px"'+(BUSY?" disabled":"")+'>🏁 Pulang</button>'}
+  else{h+='<p style="text-align:center;margin:8px 0">Masuk <b>'+hm(r.i)+'</b> · Pulang <b>'+hm(r.o)+'</b> · <b>'+dur(r.i,r.o)+'</b></p><p style="text-align:center"><span class="bd">✔ Absen hari ini selesai</span></p>'}
+  if(SRC!=="srv")h+='<p class="mut" style="text-align:center;margin:8px 0 0">Jam server tidak terbaca, memakai jam HP. Pastikan jam HP otomatis (waktu jaringan). Admin dapat memeriksa dan mengoreksi.</p>';
+  h+='</div>';
+  if(!r.i&&!(r.st&&r.st!=="hadir"))h+='<div class="card"><b>Tidak bisa masuk?</b><div class="row" style="margin-top:6px"><select id="iz" style="flex:1"><option value="izin">Izin</option><option value="sakit">Sakit</option><option value="cuti">Cuti</option></select></div><input id="izn" placeholder="Alasan singkat"><button class="btn o" id="izb" style="margin-top:10px">Ajukan ke admin</button></div>';
+  var days=Object.keys(D).sort().reverse().slice(0,14),mo=td.slice(0,7),hd=0,mn=0;
+  Object.keys(D).forEach(function(k){if(k.slice(0,7)===mo&&D[k].i){hd++;if(D[k].o)mn+=Math.round((D[k].o-D[k].i)/60000)}});
+  h+='<h2>Bulan ini</h2><div class="st"><div><small>Hari hadir</small><b>'+hd+' hari</b></div><div><small>Total jam kerja</small><b>'+Math.floor(mn/60)+' j '+P2(mn%60)+' m</b></div></div>';
+  h+='<h2>Riwayat 14 hari</h2><div class="card">'+(days.length?days.map(function(k){var x=D[k];return '<div class="h"><div><b>'+esc(lab(k))+'</b>'+(x.n?'<br><small>📝 '+esc(x.n)+'</small>':'')+'</div><div style="text-align:right">'+(x.st&&x.st!=="hadir"?'<span class="bd'+(x.q?" w":"")+'">'+esc(x.st)+(x.q?" (menunggu)":"")+'</span>':hm(x.i)+" – "+(x.o?hm(x.o):'<span class="bd w">belum pulang</span>')+(x.o?'<br><small>'+dur(x.i,x.o)+'</small>':''))+'</div></div>'}).join(""):'<small>Belum ada riwayat.</small>')+'</div>';
+  h+='<p class="mut">Riwayat di sini tidak termasuk koreksi admin. Slip gaji dikirim admin lewat WhatsApp.</p>';
+  v.innerHTML=h;
+  var bi=$("in"),bo=$("out"),bz=$("izb");
+  if(bi)bi.onclick=function(){mark("i")};if(bo)bo.onclick=function(){mark("o")};if(bz)bz.onclick=function(){var s=$("iz").value,n=$("izn").value.trim();if(!n){$("izn").focus();SB.toast("Isi alasan singkat");return}save(function(D2,td){D2[td]={st:s,n:n,q:1,t:now()}},"Pengajuan "+s+" terkirim")}}
+function save(fn,okMsg){
+  if(BUSY)return;BUSY=1;draw();
+  var td=ymd(now()),doc=clone(ATT||{}),D=doc.d||{};fn(D,td);
+  /* simpan hanya 70 hari terakhir */
+  var lim=ymd(now()-70*864e5);Object.keys(D).forEach(function(k){if(k<lim)delete D[k]});
+  doc.d=D;doc.t=now();doc.n=STF.n||"";doc.src=SRC;
+  SB.db.doc("attend/"+SB.uid).set(doc).then(function(){ATT=doc;BUSY=0;SB.toast(okMsg);draw()},function(){BUSY=0;draw();SB.toast("Gagal menyimpan. Periksa koneksi, lalu coba lagi.")})}
+function mark(w){
+  save(function(D,td){var r=D[td]||(D[td]={});
+    if(w==="i"){r.i=now();r.is=SRC;delete r.st;delete r.q}
+    else{r.o=now();r.os=SRC;var n=($("nt")||{}).value;if(n&&n.trim())r.n=n.trim()}},w==="i"?"✅ Masuk tercatat":"🏁 Pulang tercatat")}
+setInterval(function(){var c=$("clk");if(c)c.textContent=hm(now())},15000);
+SB.onReady(function(){
+  $("sub").textContent="";
+  if(SB.mode==="local"||!SB.db||!SB.uid){draw();return}
+  syncTime().then(function(){
+    try{SB.db.doc("staff/"+SB.uid).onSnapshot(function(s){STF=s.exists?clone(s.data()):null;draw()},function(e){ERR="Tidak bisa membaca data: "+((e&&e.message)||"");draw()})}catch(e){ERR=String(e);draw()}
+    try{SB.db.doc("attend/"+SB.uid).onSnapshot(function(s){if(!BUSY){ATT=s.exists?clone(s.data()):{d:{}};if(!ATT.d)ATT.d={};draw()}},function(){})}catch(e){}
+  })});
+</script>
+</body></html>

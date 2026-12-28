@@ -883,6 +883,7 @@ document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="rdpk
 document.addEventListener("click",function(e){
   var t=e.target;
   var tc=t.closest&&t.closest("#jnr [data-c]");if(tc&&!t.dataset.c)t=tc;
+  var tr=t.closest&&t.closest("[data-ro]");if(tr&&!t.dataset.ro)t=tr;
   if(t.dataset.c){cur=t.dataset.c;chips();render();window.scrollTo({top:document.querySelector(".chips").offsetTop-4,behavior:"smooth"})}
   else if(t.dataset.jn){jenis=t.dataset.jn;cur="Semua";chips();render()}else if(t.dataset.mi)miOpen(t.dataset.mi);else if(t.dataset.f)toggleFav(t.dataset.f);
   else if(t.dataset.dd)toggleD(t.dataset.dd);else if(t.dataset.nv)nav(t.dataset.nv);else if(t.dataset.ro)reH(t.dataset.ro);else if(t.dataset.cx)cancelDay(t.dataset.cx);else if(t.dataset.em)edQ(t.dataset.em,-1);else if(t.dataset.ea)edQ(t.dataset.ea,1);else if(t.dataset.ed)edAdd(t.dataset.ed);else if(t.dataset.es){ED.sc=t.dataset.es;edDraw()}else if(t.dataset.eu)edOpen(t.dataset.eu);else if(t.dataset.fx==="wr")wrOpen();
@@ -1180,7 +1181,7 @@ function cancelDay(v){var p=v.split("|"),o=H.filter(function(x){return x.id===p[
   o2('<h3>Batalkan antaran? <button class="x" id="c2x">×</button></h3><p class="lb">'+lab(d.d)+" · "+rp(osumI(eIt(o,d)))+'. Tanggal ini langsung ditandai batal dan pesan pembatalan dikirim ke WhatsApp Sakti Box.</p><button class="wa" id="cy">Batalkan &amp; kirim ke WhatsApp</button><button class="lk" id="cn2">Kembali</button>');
   $("c2x").onclick=c2;$("cn2").onclick=c2;
   $("cy").onclick=function(){d.x=1;saveH();c2();dash();toast("✅ Antaran dibatalkan");var wu="https://wa.me/"+WA+"?text="+encodeURIComponent(m);sendWA(wu)}}
-function reH(id){var o=H.filter(function(x){return x.id===id})[0];if(!o)return;cart=JSON.parse(JSON.stringify(o.items));for(var nk in cart)if(cart[nk].p<0)delete cart[nk];if(o.k==="m"){var c2={};for(var k2 in cart)c2[k2.indexOf(MK)===0?k2:MK+k2]=cart[k2];cart=c2}if(o.k==="w"&&o.w){var c3={};for(var k3 in cart){if(k3===FEEN)continue;c3[wKey(o.w.id,k3)]=cart[k3]}cart=c3}upd();bump();nav("menu");$("sh").classList.add("on")}
+function reH(id){var o=H.filter(function(x){return x.id===id})[0];if(!o)return;cart=JSON.parse(JSON.stringify(o.items));for(var nk in cart)if(cart[nk].p<0)delete cart[nk];if(o.k==="m"){var c2={};for(var k2 in cart)c2[k2.indexOf(MK)===0?k2:MK+k2]=cart[k2];cart=c2}if(o.k==="w"&&o.w){var c3={};for(var k3 in cart){if(k3===FEEN)continue;c3[wKey(o.w.id,k3)]=cart[k3]}cart=c3}upd();bump();nav("menu");$("sh").classList.add("on");try{toast("Masuk keranjang. Cek dulu, lalu tekan Pesan untuk mengirim.",3500)}catch(e){}}
 /* ===== Ubah menu jadwal (H-1) ===== */
 var ED=null,ALL=null;
 function allMenu(){if(ALL)return ALL;var seen={};ALL=[];D.forEach(function(d){d[1].split(";").forEach(function(s){var p=s.split("|"),n=p[0],pr=p[1],a;if(pr.indexOf("/")>0){var v=pr.split("/");a=[[n+" (Sayap)",+v[0]],[n+" (Paha)",+v[0]],[n+" (Daging)",+v[1]]]}else a=[[n,+pr]];a.forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;ALL.push(x)}})})});return ALL}

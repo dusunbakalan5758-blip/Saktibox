@@ -483,7 +483,9 @@ SB.watchOrders=function(cb){
   SB.onReady(function(){
     if(!SB.db||!SB.admin||ordSub)return;
     try{ordSub=SB.db.collection("orders").onSnapshot(function(s){
-      var m={},mAll={};s.docs.forEach(function(d){var x=d.data()||{},h=x.h;mAll[d.id]=x;if(Array.isArray(h)){var f=h.filter(function(o){return((o&&o.br)||"")===BR});if(h.length&&!f.length)return;x=Object.assign({},x,{h:f})}m[d.id]=x});SB.orders=m;SB.ordersAll=mAll;SB.ordInfo=s.docs.length+" akun pelanggan, update "+new Date().toLocaleTimeString("id-ID");
+      var m={},mAll={};s.docs.forEach(function(d){var x=d.data()||{},h=x.h;mAll[d.id]=x;if(Array.isArray(h)){var f=h.filter(function(o){return((o&&o.br)||"")===BR});if(h.length&&!f.length)return;x=Object.assign({},x,{h:f})}m[d.id]=x});var best={};Object.keys(m).forEach(function(u){var up=(m[u]||{}).upd||0;((m[u]||{}).h||[]).forEach(function(o){if(!o||!o.id)return;var b=best[o.id];if(!b||up>b.up)best[o.id]={up:up,u:u}})});
+      Object.keys(m).forEach(function(u){var x=m[u];if(x&&Array.isArray(x.h)){var f=x.h.filter(function(o){return !o||!o.id||(best[o.id]&&best[o.id].u===u)});if(f.length!==x.h.length)m[u]=Object.assign({},x,{h:f})}});
+      SB.orders=m;SB.ordersAll=mAll;SB.ordInfo=s.docs.length+" akun pelanggan, update "+new Date().toLocaleTimeString("id-ID");
       try{tqNotify(m)}catch(e){}
       ordCbs.forEach(function(f){try{f(m)}catch(e){log(e)}});
     },function(e){SB.ordInfo="GAGAL baca: "+String(e&&(e.code||e.message)||e);log(e)})}catch(e){log(e)}

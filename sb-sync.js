@@ -219,16 +219,19 @@ function ordSig(h){var act=(h.days||[]).filter(function(d){return !d.x}),t=0;act
 function nProcess(m){
   var sg;try{sg=JSON.parse(localStorage.getItem(NSG)||"null")}catch(e){sg=null}
   var first=!sg;sg=sg||{};var lim=Date.now()-48*36e5;
+  var dn;try{dn=JSON.parse(localStorage.getItem("sbn_done")||"{}")}catch(e){dn={}}if(Object.keys(dn).length>400)dn={};
   Object.keys(m).forEach(function(uid){((m[uid]||{}).h||[]).forEach(function(h){
-    var o=ordSig(h),old=sg[h.id],nm=h.nm||"Pelanggan";
+    var o=ordSig(h),old=sg[h.id],nm=h.nm||"Pelanggan",dk=h.id+"|"+o.s;
+    if(old!==undefined&&old!==o.s&&dn[dk]){sg[h.id]=o.s;return}
+    if(old!==undefined&&old!==o.s)dn[dk]=1;
     if(old===undefined){
       if(o.n&&(!first||(h.t||0)>lim))SB.notify("order","🆕 Pesanan baru dari "+nm+" · "+nRp(o.t)+" · "+o.n+" hari antar · "+(h.pay||"Cash")+(h.note&&!/^Promo |^Jadwal menu/.test(h.note)?" · Catatan: "+h.note:""),"rekap.html");
     }else if(old!==o.s){
-      if(!o.n)SB.notify("cancel","❌ "+nm+" membatalkan pesanan","rekap.html");
+      if(!o.n){var cd=(h.days||[]).map(function(d){return d.d.slice(8)+"/"+d.d.slice(5,7)}).join(", "),ct=0;(h.days||[]).forEach(function(d){var it=d.it||h.items||{};for(var k in it)ct+=it[k].q*it[k].p});SB.notify("cancel","❌ "+nm+" membatalkan pesanan antar "+cd+" · "+nRp(ct*1000),"rekap.html")}
       else SB.notify("edit","✏️ "+nm+" mengubah pesanan · sekarang "+nRp(o.t)+" · "+o.n+" hari antar","rekap.html");
     }
     sg[h.id]=o.s})});
-  try{lsRaw(NSG,JSON.stringify(sg))}catch(e){}
+  try{lsRaw(NSG,JSON.stringify(sg));lsRaw("sbn_done",JSON.stringify(dn))}catch(e){}
 }
 var nSet2={closed:false};
 function nDyn(){

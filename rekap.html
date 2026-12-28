@@ -1295,12 +1295,6 @@ function appBanner(){
   b.style.display='block';
   b.innerHTML='\u{1F4F2} '+(p.length?p.join(', ')+'.':'Aplikasi pelanggan tersambung. Pesanan baru masuk otomatis.')+(/GAGAL/.test(SB.ordInfo||'')?' <br><small>\u26A0\uFE0F Sinkron bermasalah: '+SB.diag0()+' · '+SB.ordInfo+'</small>':'')+(appWait?' <button class="sm" id="appall">Tarik '+appWait+' jadwal mendatang</button>':'');
   const ba=$('#appall');if(ba)ba.onclick=()=>{appMode=1;syncApp()};
-  try{
-    const recs=dayRecs(SB.orders||{}),yd=dayShift(-3),act=recs.filter(r=>!r.x&&r.o.src.d>=yd),
-      miss=act.filter(r=>!orders.some(x=>x.id===r.o.id||(x.src&&x.src.o===r.o.src.o&&x.src.d===r.o.src.d)));
-    b.insertAdjacentHTML('beforeend','<br><small>Dari aplikasi: '+act.length+' antaran aktif (3 hari terakhir ke depan) · di Rekap: '+(act.length-miss.length)+' · belum masuk: '+miss.length+'</small>'+(miss.length?' <button class="sm" id="apprp">Tarik ulang '+miss.length+' pesanan</button>':''));
-    const br=$('#apprp');if(br)br.onclick=()=>{for(const r of miss){delete imp[r.key];delete imp[r.o.src.o]}saveImp();appMode=1;syncApp()};
-  }catch(e){}
 }
 var lastSt={};
 /* Perubahan rekap oleh admin dikirim ke pelanggan (menu, jumlah, harga, catatan) */

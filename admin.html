@@ -97,12 +97,19 @@ var AUOK={};
 function audAll(){var L=[];Object.keys(ORD).forEach(function(u){(ORD[u].h||[]).forEach(function(h){if(AUOK[h.id])return;if((h.days||[]).every(function(d){return d.x||STD[h.id+"_"+d.d]}))return;var w=audOrder(h);if(w.length)L.push({u:u,id:h.id,nm:h.nm,t:h.t,w:w})})});return L.sort(function(a,b){return (b.t||0)-(a.t||0)})}
 var AUARM="";
 function audCard(){var L=audAll();if(!L.length)return "";return '<h2 id="audc">⚠️ Cek harga/voucher ('+L.length+')</h2><div class="card"><small>Pesanan di bawah ini punya harga atau diskon yang tidak cocok dengan menu/voucher saat ini. Bisa karena menu berubah, atau data dimanipulasi. Cek sebelum dikirim.</small>'+L.slice(0,10).map(function(x){return '<div class="ord" style="flex-wrap:wrap;gap:6px"><span style="flex:1;min-width:150px"><b>'+esc(x.nm||"-")+'</b><br><small>'+x.w.map(esc).join("<br>")+'</small></span><button class="btn o" data-audok="'+esc(x.id)+'">✅ Sudah dicek</button><button class="btn r" data-audx="'+esc(x.u)+'|'+esc(x.id)+'">'+(AUARM===x.id?"Yakin batalkan?":"🗑️ Batalkan")+'</button></div>'}).join("")+'</div>'}
+/* Hitungan antaran memakai daftar Rekap (pesanan yang benar-benar diurus admin), bukan semua pesanan pelanggan di database */
+var MNX=["jan","feb","mar","apr","mei","jun","jul","agu","sep","okt","nov","des"];
+function ordDate(o){
+  if(o.src&&o.src.d)return o.src.d;
+  var m=String(o.antar||"").match(/(\d{1,2})\s+([A-Za-z]{3})/);if(!m)return "";
+  var mi=MNX.indexOf(m[2].toLowerCase().replace("ags","agu").replace("agt","agu").replace("oct","okt").replace("dec","des").replace("may","mei").replace("aug","agu"));if(mi<0)return "";
+  var n=wibNow(),y=n.getFullYear(),t=new Date(y,mi,+m[1]);
+  if(t-n>183*864e5)t=new Date(y-1,mi,+m[1]);else if(n-t>183*864e5)t=new Date(y+1,mi,+m[1]);
+  return ymd(t)}
 function dayRows(){
-  var rows=[];
-  Object.keys(ORD).forEach(function(uid){var u=ORD[uid];(u.h||[]).forEach(function(h){(h.days||[]).forEach(function(d){
-    var it=d.it||h.items||{},s=0;for(var k in it)s+=it[k].q*it[k].p;
-    rows.push({uid:uid,nm:h.nm,d:d.d,x:!!d.x,tot:Math.round(s*1000),pay:h.pay,t:h.t})})})});
-  return rows}
+  var L=[];try{L=JSON.parse(localStorage.getItem("sb_orders_v1")||"[]")}catch(e){}
+  return L.filter(function(o){return o&&!o.batal}).map(function(o){
+    return {uid:(o.src&&o.src.u)||o.id,nm:o.nama,d:ordDate(o),x:false,tot:Math.round(+o.total||0),pay:o.bayar,t:+o.t||0}})}
 function pend(){var paid={};try{paid=JSON.parse(localStorage.getItem("saktipay_v2")||"{}").paid||{}}catch(e){}
   var o={tq:0,sp:0,mp:0,so:0,a:0,b:0},td=ymd(wibNow());
   try{Object.keys(ORD).forEach(function(u){var q=ORD[u]&&ORD[u].tq;if(q&&q.id&&!paid["tq_"+q.id])o.tq++;(ORD[u].h||[]).forEach(function(h){if(h.pay==="SaktiPay"&&!paid[h.id]&&(h.days||[]).some(function(x){return !x.x&&x.d>=td}))o.sp++})})}catch(e){}

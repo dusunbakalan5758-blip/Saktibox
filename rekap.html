@@ -278,7 +278,7 @@ body.dark .catsec{border-color:var(--acc)}
 </div>
 
 <div class="row noprint" id="tools">
-<select id="slot" aria-label="Pilih waktu kirim"><option value="">Semua waktu kirim</option><option>Sesi pagi</option><option>Sesi siang</option><option>Sesi sore</option></select>
+<select id="dsel" aria-label="Pilih tanggal antar" hidden></select><select id="slot" aria-label="Pilih waktu kirim"><option value="">Semua waktu kirim</option><option>Sesi pagi</option><option>Sesi siang</option><option>Sesi sore</option></select>
 <button id="copy">Salin teks</button>
 <button id="wa">Kirim WA</button>
 <button id="print">Cetak</button>
@@ -297,6 +297,7 @@ const K='sb_orders_v1';
 function MLU(){return (window.SB&&SB.MLB)||'Matang'}
 SB.guard('rekap');
 SB.track(['sb_orders_v1','sb_hist_v1','sb_done_v1','sb_cost_v1','sb_resep_v1','sb_route_v1','sb_bdone_v1','sb_bhide_v1','sb_bhist_v1','sb_bover_v1','sb_bprice_v1','sb_manual_v1','sb_jual_v1','sb_menucat_v1','sb_imp_v1']);
+let selD='',dInit=0;const dOK=o=>!selD||ordYmd(o)===selD;
 let orders=[],tab='daftar',editId=null,editDraft=null,hist=[];
 try{hist=JSON.parse(localStorage.getItem('sb_hist_v1')||'[]')}catch(e){}
 const saveHist=()=>{try{localStorage.setItem('sb_hist_v1',JSON.stringify(hist))}catch(e){}};
@@ -361,7 +362,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   tab=b.dataset.t;$('#q').value='';render();
 });
-$('#slot').onchange=render;
+$('#slot').onchange=render;$('#dsel').onchange=()=>{selD=$('#dsel').value;dInit=1;render()};
 $('#q').oninput=render;
 $('#reset').onclick=()=>{
   if(orders.length&&confirm('Hapus semua '+orders.length+' pesanan? Tindakan ini tidak bisa dibatalkan.')){orders=[];done={};save();saveDone();render()}
@@ -390,6 +391,13 @@ function render(){
   remind();
   const vis={slot:tab!=='riwayat'&&tab!=='menu',copy:tab==='dapur',wa:tab==='dapur',print:tab==='dapur'||tab==='label',big:tab==='dapur',close:tab==='daftar'||tab==='dapur',reset:tab==='daftar'};
   for(const k in vis)$('#'+k).hidden=!vis[k];
+  {const ds=$('#dsel'),isD=tab==='dapur'||tab==='label',z=n=>String(n).padStart(2,'0'),w=new Date(Date.now()+7*36e5),td=w.getUTCFullYear()+'-'+z(w.getUTCMonth()+1)+'-'+z(w.getUTCDate());
+   const dl=[...new Set(orders.map(ordYmd).filter(Boolean))].sort();
+   if(!dInit&&dl.length){selD=dl.includes(td)?td:(dl.find(d=>d>td)||'');dInit=1}
+   if(selD&&!dl.includes(selD))selD='';
+   const nm=d=>{const t=new Date(d+'T00:00:00Z');return t.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+(d===td?' (hari ini)':'')};
+   ds.innerHTML='<option value="">Semua tanggal</option>'+dl.map(d=>'<option value="'+d+'"'+(d===selD?' selected':'')+'>'+nm(d)+'</option>').join('');
+   ds.value=selD;ds.hidden=!(isD&&dl.length>1)}
   $('#q').hidden=tab!=='daftar'&&tab!=='dapur';
   $('#q').placeholder=tab==='dapur'?'Cari menu atau catatan…':'Cari nama, alamat, atau menu…';
   {const pk=orders.reduce((x,o)=>x+o.items.filter(i=>!isFee(i.n)).reduce((y,i)=>y+i.q,0),0);$('#hs').innerHTML='<span style="flex:.65"><b>'+orders.length+'</b>pesanan</span><span style="flex:.65"><b>'+pk+'</b>pack</span><span style="flex:1.75"><b>'+rp(orders.reduce((x,o)=>x+(o.total||o.hitung),0))+'</b>omzet</span><span style="flex:1.75"><b>'+rp(laba(orders))+'</b>profit</span>'}
@@ -398,7 +406,7 @@ function render(){
   if(tab==='kurir'){renderKurir();return}
   if(tab==='menu'){renderMenu();return}
   const sl=slots(),sel=$('#slot');
-  const inF=o=>!sel.value||sesOf(o)===sel.value,byTime=(x,y)=>sortKey(x.antar)-sortKey(y.antar);
+  const inF=o=>(!sel.value||sesOf(o)===sel.value)&&((tab!=='dapur'&&tab!=='label')||dOK(o)),byTime=(x,y)=>sortKey(x.antar)-sortKey(y.antar);
   const qv=($('#q').value||'').toLowerCase().trim(),inQ=o=>(stF<0||(o.st||0)===stF)&&(!qv||(o.nama+' '+o.alamat+' '+o.items.map(i=>i.n).join(' ')).toLowerCase().includes(qv));
   const pick=[sel.value||'Semua waktu kirim'];
   if(orders.length&&!orders.some(inF)){$('#out').innerHTML='<p class="empty">Belum ada pesanan untuk waktu kirim ini.</p>';return}
@@ -496,7 +504,7 @@ $('#copy').onclick=async()=>{
   const sel=$('#slot').value,pick=[sel||'Semua waktu kirim'];
   let t='*REKAP DAPUR SAKTI BOX*\n';
   for(const s of pick){
-    const list=orders.filter(o=>!o.tb&&!o.wr&&(!sel||sesOf(o)===sel)).sort((x,y)=>sortKey(x.antar)-sortKey(y.antar)),a=agg(list);
+    const list=orders.filter(o=>!o.tb&&!o.wr&&dOK(o)&&(!sel||sesOf(o)===sel)).sort((x,y)=>sortKey(x.antar)-sortKey(y.antar)),a=agg(list);
     t+='\n*'+s+'* ('+list.length+' pesanan)\n';
     for(const [gk,gl] of splitJ(list)){if(list.some(o=>o.mt||o.tb))t+='\n'+(gk==='m'?'🍱 *'+MLU().toUpperCase()+'*':gk==='t'?'🛍️ *TITIP BELANJA*':'🥬 *MENU RACIK*')+' ('+gl.length+' pesanan)\n';
       for(const i of agg(gl)){t+=i.q+'x '+i.n+'\n';if(i.c){let nn=0;for(const k in i.c){nn+=i.c[k];t+='   ↳ '+i.c[k]+'x 📝 '+k+'\n'}if(i.q>nn)t+='   ↳ '+(i.q-nn)+'x biasa\n'}}}
@@ -508,7 +516,7 @@ $('#copy').onclick=async()=>{
 
 const openWA=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 function rekapText(){
-  const sel=$('#slot').value,list=orders.filter(o=>!o.tb&&!o.wr&&(!sel||sesOf(o)===sel));
+  const sel=$('#slot').value,list=orders.filter(o=>!o.tb&&!o.wr&&dOK(o)&&(!sel||sesOf(o)===sel));
   let t='*REKAP DAPUR SAKTI BOX*'+(sel?' - '+sel:'')+'\n\n';
   for(const [gk,gl] of splitJ(list)){if(list.some(o=>o.mt||o.tb))t+=(gk==='m'?'🍱 *'+MLU().toUpperCase()+'*':gk==='t'?'🛍️ *TITIP BELANJA*':'🥬 *MENU RACIK*')+'\n';
     for(const i of agg(gl)){t+=i.q+'x '+i.n+'\n';if(i.c){let nn=0;for(const k in i.c){nn+=i.c[k];t+='   ↳ '+i.c[k]+'x 📝 '+k+'\n'}if(i.q>nn)t+='   ↳ '+(i.q-nn)+'x biasa\n'}}if(list.some(o=>o.mt||o.tb))t+='\n'}

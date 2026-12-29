@@ -616,12 +616,14 @@ function demoDel(){
   try{var C=lsj("sb_cost_v1",{}),dk=lsj("sb_cost_demo",{});Object.keys(dk).forEach(function(k){if(C[k]===dk[k])delete C[k]});localStorage.setItem("sb_cost_v1",JSON.stringify(C));localStorage.removeItem("sb_cost_demo")}catch(e){}
   try{SB.log("Menghapus data contoh penjualan")}catch(e){}SB.toast("🗑️ Data contoh dihapus ("+(H.length-K.length)+" hari)");draw()}
 var bkDelArm=0;
+var lastFull="";try{lastFull=localStorage.getItem("sb_lastfull")||""}catch(e){}
 function bakV(){
   var last=localStorage.getItem("sb_lastbackup");
   return '<div class="card"><b>☁️ Cadangan otomatis</b><br><small>Data Rekap dan SaktiPay disimpan otomatis ke database setiap berubah ('+(SB.mode==="cloud"?"aktif":"⚠️ tidak tersambung")+'). Menu, warung mitra, pengaturan, promo, stok, dan foto juga tersimpan di database.</small></div>'+
   '<div class="card"><b>💾 Cadangan manual</b><br><small>Salinan semua data di luar aplikasi: Rekap, SaktiPay, absensi, pengaturan, menu, warung mitra (termasuk data rahasia), promo, stok.'+(last?' Terakhir dibuat: '+esc(new Date(+last).toLocaleString("id-ID"))+'.':'')+'</small>'+
   '<div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn" data-bk="dl">⬇️ Unduh file (lengkap + foto)</button><button class="btn o" data-bk="copy">📋 Salin teks (tanpa foto)</button></div>'+
   '<small style="display:block;margin-top:6px;color:var(--m)">Disarankan unduh file. Foto menu, logo, dan sampul hanya ikut di file unduhan.</small>'+(bkSum?'<p style="margin:8px 0"><span class="bd">'+esc(bkSum)+'</span></p>':'')+'</div>'+
+  (!SB.mitra?'<div class="card"><b>🗄️ Cadangan penuh database</b><br><small>Semua isi database: pesanan pelanggan, SaktiPay, absen, staf, ulasan, status, pengaturan semua cabang, menu, dan foto. Simpan file ini di tempat aman (berisi data pelanggan). '+(lastFull?'Terakhir dibuat: '+esc(new Date(+lastFull).toLocaleString("id-ID"))+'.':'Belum pernah dibuat.')+'</small><div class="row" style="margin-top:10px"><button class="btn" data-bk="full">⬇️ Unduh cadangan penuh</button></div>'+(bkFullSum?'<p style="margin:8px 0"><span class="bd">'+esc(bkFullSum)+'</span></p>':'')+'<small style="display:block;margin-top:6px;color:var(--m)">Memulihkannya: buka halaman impor (alamat situs + /impor.html), pilih file ini, centang "Timpa", lalu Mulai impor.</small></div>':'')+
   '<div class="card"><b>♻️ Pulihkan dari cadangan</b><br><small>Data sekarang akan <b>diganti</b> dengan isi cadangan. Pilih file cadangan, atau tempel teksnya.</small>'+
   '<div class="row" style="margin-top:10px"><label class="btn o" style="cursor:pointer;text-align:center">📂 Pilih file cadangan<input type="file" accept=".json,application/json,text/plain" data-bkf="1" style="display:none"></label></div>'+
   '<textarea class="bk" id="bkt" placeholder="…atau tempel teks cadangan di sini, lalu tekan Pulihkan.">'+esc(bkTxt)+'</textarea>'+
@@ -636,7 +638,17 @@ function bkMake(withImg){
   return Promise.all(paths.map(function(p){return SB.db.doc(p).get().then(function(s){if(s.exists){var d=JSON.parse(JSON.stringify(s.data()));delete d.t;docs[p]=d}}).catch(function(){})})).then(function(){
     if(!withImg)return out();
     return SB.db.collection("mimg").get().then(function(q){q.docs.forEach(function(d){var x=d.data();if(x&&x.n&&x.u)imgs.push({n:x.n,u:x.u})})}).catch(function(){}).then(out)})}
+var bkFullSum="";
+function bkFull(){
+  var cols=["config","admin","mimg","orders","wallet","bonus","reviews","rdsold","staff","attend","status"],docs={},fails=[],raw=SB.raw||SB.db;
+  return Promise.all(cols.map(function(c){return raw.collection(c).get().then(function(q){q.docs.forEach(function(d){docs[c+"/"+d.id]=d.data()})}).catch(function(){fails.push(c)})})).then(function(){return{v:3,t:Date.now(),docs:docs,fails:fails}})}
 function bkDo(a){
+  if(a==='full'){if(!SB.db){SB.toast("Tidak tersambung ke database");return}SB.toast("Menyiapkan cadangan penuh…",3000);
+    bkFull().then(function(o){var n=Object.keys(o.docs).length,txt=JSON.stringify(o);
+      if(!n){SB.toast("Tidak ada data yang terbaca, cadangan dibatalkan",6000);return}
+      return SB.saveFile("saktibox-database-"+shift(0)+".json",new Blob([txt],{type:"application/json"})).then(function(x){
+        if(x==="ok"){try{localStorage.setItem("sb_lastfull",String(Date.now()))}catch(e){}lastFull=String(Date.now());bkFullSum=n+" dokumen · "+Math.round(txt.length/1024)+" KB"+(o.fails.length?" · gagal dibaca: "+o.fails.join(", "):"");SB.toast("✅ Cadangan penuh tersimpan",5000);draw()}})
+    }).catch(function(e){SB.toast("Gagal: "+((e&&e.message)||e),6000)});return}
   if(a==='off'||a==='offn'){SB.toast("Menyiapkan file offline…",3000);SB.makeOffline({img:a==='offn'?'none':'small'}).then(function(r){return SB.saveFile("saktibox-offline-"+shift(0)+".html",r.blob).then(function(x){if(x==="ok")SB.toast("✅ File offline tersimpan ("+Math.round(r.blob.size/1024)+" KB, "+r.im+" foto)",6000)})}).catch(function(e){SB.toast("Gagal: "+e.message,6000)});return}
   if(a==='demo'){demoLoad();return}if(a==='demodel'){demoDel();return}
   var ta=$("bkt");

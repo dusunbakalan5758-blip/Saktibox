@@ -136,7 +136,7 @@ async function fbProvider(){
 (async function(){
   if(!window.claude&&window.SB_FB){
     try{var pv=await fbProvider(),db=pv.db,us=pv.us;
-      SB.db=db?wrapDb(db):null;
+      SB.db=db?wrapDb(db):null;SB.raw=db;
       if(db){try{await brInit(db)}catch(e){log(e)}}
       if(us){SB.uid=await us.id();SB.owner=await us.isOwner();SB.admin=!!(await us.canEdit())}
       if(db&&!CUST&&SB.admin&&!SB.owner){

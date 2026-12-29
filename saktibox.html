@@ -938,10 +938,13 @@ var GP={no:SB_CFG.gp.no,raw:SB_CFG.gp.no.replace(/\D/g,""),an:SB_CFG.gp.an};
 var BANKS={BCA:{no:"1540890800",an:"FAHRI SULISTIANTO"},BRI:{no:"366801032140538",an:"FAHRI SULISTIANTO"}};
 function bkH(b){var k=BANKS[b];return '🏦 Transfer '+b+' ke <b>'+k.no+'</b><br>a.n. <b>'+k.an+'</b> <button type="button" class="bkc" data-bk="'+b+'">📋 Salin nomor</button>'}
 document.addEventListener("click",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("bkc")){var k=BANKS[t.dataset.bk];(navigator.clipboard?navigator.clipboard.writeText(k.no):Promise.reject()).then(function(){toast("✅ Nomor "+t.dataset.bk+" disalin")}).catch(function(){toast("Nomor: "+k.no)})}});
-function gpx(p){return p==="Gopay"?"\nNo. Gopay: "+GP.no+" a.n. "+GP.an:BANKS[p]?"\nRek. "+p+": "+BANKS[p].no+" a.n. "+BANKS[p].an:""}
+function qrH(){return '📷 <b>Bayar dengan QRIS</b> (semua e-wallet & m-banking)<br><img src="qris.jpg" alt="QRIS Sakti Box" style="width:100%;max-width:260px;border-radius:10px;margin:6px 0;display:block" onerror="this.style.display=\'none\'">NMID: <b>ID1026671487068</b> a.n. <b>SAKTIBOX</b><br><small>Scan, isi nominal sesuai total pesanan, lalu kirim pesanan.</small> <a href="qris.jpg" download="QRIS-Sakti-Box.jpg" style="font-weight:700">⬇️ Simpan gambar</a>'}
+function pmH(r){return r==="SaktiPay"?spH():r==="QRIS"?qrH():BANKS[r]?bkH(r):gpH()}
+function pmS(r){return r==="Gopay"||r==="QRIS"||!!BANKS[r]||(r==="SaktiPay"&&!!spH())}
+function gpx(p){return p==="QRIS"?"\nBayar via QRIS Sakti Box (NMID ID1026671487068)":p==="Gopay"?"\nNo. Gopay: "+GP.no+" a.n. "+GP.an:BANKS[p]?"\nRek. "+p+": "+BANKS[p].no+" a.n. "+BANKS[p].an:""}
 function gpH(){return '💚 Transfer Gopay ke <b>'+GP.no+'</b><br>a.n. <b>'+GP.an+'</b> <button type="button" class="gpc">📋 Salin nomor</button>'}
 document.addEventListener("click",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("gpc")){(navigator.clipboard?navigator.clipboard.writeText(GP.raw):Promise.reject()).then(function(){toast("✅ Nomor Gopay disalin")},function(){toast("Nomor: "+GP.raw)})}});
-function gpUpd(){try{payState()}catch(_){}var r=(document.querySelector("input[name=p]:checked")||{}).value,b=$("gpi");if(b){b.innerHTML=r==="SaktiPay"?spH():BANKS[r]?bkH(r):gpH();b.style.display=r==="Gopay"||BANKS[r]||(r==="SaktiPay"&&spH())?"block":"none"}var s=$("ppy"),b2=$("gpp");if(b2){var v=s&&s.value;b2.innerHTML=v==="SaktiPay"?spH():BANKS[v]?bkH(v):gpH();b2.style.display=v==="Gopay"||BANKS[v]||(v==="SaktiPay"&&spH())?"block":"none"}}
+function gpUpd(){try{payState()}catch(_){}var r=(document.querySelector("input[name=p]:checked")||{}).value,b=$("gpi");if(b){b.innerHTML=pmH(r);b.style.display=pmS(r)?"block":"none"}var s=$("ppy"),b2=$("gpp");if(b2){var v=s&&s.value;b2.innerHTML=pmH(v);b2.style.display=pmS(v)?"block":"none"}}
 document.addEventListener("change",function(e){var t=e.target;if(t&&(t.name==="p"||t.id==="ppy"))gpUpd()});
 setTimeout(gpUpd,0);
 var LS="saktibox_v1";
@@ -1400,14 +1403,14 @@ function greet(){var n=($("nm").value||"").trim().split(" ")[0];$("hi").textCont
 $("nm").addEventListener("change",greet);
 $("wf").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Sakti Box, saya mau tanya 🙏");
 var PAYS=["Cash","SaktiPay","Gopay","BCA","BRI","BNI"],CFG=null;
-function payList(){return PAYS.filter(function(p){return p!=="SaktiPay"||(cloudOn()&&!wHas())})}
+function payList(){if(PAYS.indexOf("QRIS")<0){var gi=PAYS.indexOf("Gopay");PAYS.splice(gi<0?PAYS.length:gi+1,0,"QRIS")}return PAYS.filter(function(p){return p!=="SaktiPay"||(cloudOn()&&!wHas())})}
 function spState(){return !cloudOn()?"off":(WL&&WL.ok)?((!CART_T||WL.bal/1000>=CART_T)?"ok":"low"):"nolink"}
 function payState(){var st=spState(),r=document.querySelector("#pml input[value=SaktiPay]"),e=$("pml");if(!e)return;var h=$("pmh");if(!h){h=document.createElement("div");h.id="pmh";h.className="phint";e.parentNode.insertBefore(h,e.nextSibling)}
   if(!r){h.style.display="none";return}var dis=st!=="ok";r.disabled=dis;r.parentNode.classList.toggle("pdis",dis);
   if(dis&&r.checked){var c=document.querySelector("#pml input[value=Cash]")||document.querySelector("#pml input");if(c){c.checked=true;save();try{gpUpd()}catch(_){}}}
   h.innerHTML=st==="nolink"?'💳 SaktiPay belum aktif. <a href="#" data-nv="dash">Hubungkan kartu di Akun ›</a>':st==="low"?'💳 Saldo SaktiPay kurang '+rp(CART_T-WL.bal/1000)+'. Pilih metode lain atau top-up dulu.':"";h.style.display=dis?"block":"none";
   var sp=$("ppy");if(sp){[].forEach.call(sp.options,function(o){if(o.value==="SaktiPay"||o.text==="SaktiPay")o.disabled=dis})}}
-function buildPay(){var e=$("pml");if(!e)return;var c=(document.querySelector("input[name=p]:checked")||{}).value;var PL=payList();if(PL.indexOf(c)<0)c=PL[0];var ic={Cash:"💵",SaktiPay:"📱",Gopay:"📲"};e.innerHTML=PL.map(function(p){return '<label><input type="radio" name="p" value="'+esc(p)+'"'+(p===c?" checked":"")+'>'+(ic[p]||"🏦")+" "+esc(p)+"</label>"}).join("");e.querySelectorAll("input").forEach(function(r){r.addEventListener("change",save)});payState()}
+function buildPay(){var e=$("pml");if(!e)return;var c=(document.querySelector("input[name=p]:checked")||{}).value;var PL=payList();if(PL.indexOf(c)<0)c=PL[0];var ic={Cash:"💵",SaktiPay:"📱",Gopay:"📲",QRIS:"📷"};e.innerHTML=PL.map(function(p){return '<label><input type="radio" name="p" value="'+esc(p)+'"'+(p===c?" checked":"")+'>'+(ic[p]||"🏦")+" "+esc(p)+"</label>"}).join("");e.querySelectorAll("input").forEach(function(r){r.addEventListener("change",save)});payState()}
 function closed(){return CFG&&CFG.closed?(CFG.msg||"Order sedang ditutup sementara. Mohon maaf 🙏"):""}
 buildPay();
 load();adrLoad();chips();render();upd();status();dates();tick();setInterval(tick,30000);greet();

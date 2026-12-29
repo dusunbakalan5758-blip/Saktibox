@@ -410,16 +410,22 @@ function render(){
     h+='<div class="phd">\u{1F373} Lembar kerja dapur \u00b7 '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'})+'</div>';
     
     for(const s of pick){
-      const all=orders.filter(inF).filter(o=>!o.tb&&!o.wr).sort(byTime),grs=splitJ(all),both=grs.length>1;
-      h+='<section class="slot"><header><h2>'+esc(s)+'</h2><span>'+all.length+' pesanan · '+all.reduce((x,o)=>x+o.items.reduce((y,i)=>y+i.q,0),0)+' pack</span></header>';
+      const all0=orders.filter(inF).filter(o=>!o.tb&&!o.wr).sort(byTime);
+      const dk=o=>Math.floor(sortKey(o.antar)/10000),dm=new Map();
+      for(const o of all0){const k=dk(o);if(!dm.has(k))dm.set(k,[]);dm.get(k).push(o)}
+      const multiD=dm.size>1;
+      for(const [dkey,all] of dm){
+      const grs=splitJ(all),both=grs.length>1,dl=((all[0].antar||'').match(/(?:[A-Za-z]+,?\s*)?\d{1,2}\s+[A-Za-z]{3,}/)||[''])[0].trim(),dp=multiD?dkey+'|':'';
+      h+='<section class="slot"><header><h2>'+esc(s)+(multiD&&dl?' \u00b7 '+esc(dl):'')+'</h2><span>'+all.length+' pesanan · '+all.reduce((x,o)=>x+o.items.reduce((y,i)=>y+i.q,0),0)+' pack</span></header>';
       for(const [gk,list] of grs){
-        const a=agg(list),porsi=a.reduce((x,i)=>x+i.q,0),pre=gk==='m'?s+'|m|':gk==='t'?s+'|t|':s+'|';
+        const a=agg(list),porsi=a.reduce((x,i)=>x+i.q,0),pre=dp+(gk==='m'?s+'|m|':gk==='t'?s+'|t|':s+'|');
         const dn=a.filter(i=>done[pre+i.n.toLowerCase()]).length,pct=a.length?Math.round(dn/a.length*100):0;
         h+=(both||gk!=='r'?'<div class="gh '+gk+'">'+GL[gk]+' · '+list.length+' pesanan · '+(gk==='t'?'harga menyusul':porsi+(gk==='m'?' porsi':' pack'))+'</div>':'')+'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><div class="msg">'+dn+' dari '+a.length+' menu selesai'+(pct===100?' \u2714 siap antar':'')+'</div><table>';
         for(const i of a.filter(i=>!qv||(i.n+' '+Object.keys(i.c||{}).join(' ')).toLowerCase().includes(qv))){const k=pre+i.n.toLowerCase();h+='<tr class="'+(done[k]?'ok':'')+'"><td class="c"><input type="checkbox" class="ck" data-k="'+esc(k)+'"'+(done[k]?' checked':'')+' aria-label="Tandai selesai"></td><td class="q">'+i.q+'\u00d7</td><td>'+esc(i.n)+catHtml(i)+'</td></tr>'}
         h+='</table>'+(qv&&!a.some(i=>(i.n+' '+Object.keys(i.c||{}).join(' ')).toLowerCase().includes(qv))?'<p class="empty">Menu tidak ditemukan.</p>':'');
       }
       h+='</section>';
+      }
     }
   }else if(tab==='label'){
     const ls=orders.filter(inF).sort(byTime),dn2=ls.filter(o=>(o.st||0)>=2).length;

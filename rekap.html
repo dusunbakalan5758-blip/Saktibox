@@ -89,6 +89,8 @@ body.big{font-size:20px}
 .ei{display:grid;grid-template-columns:3.5rem 1fr 6rem 2.4rem;gap:6px;margin:6px 0}
 body.big td.q{font-size:1.8rem}
 @media print{.lbl.ok{opacity:1}body.plall .grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm}body.plall .lbl{box-shadow:none;border:1px solid #000;border-top:4px solid #000;break-inside:avoid;page-break-inside:avoid}body.plall .lbl.skip{display:none!important}}
+.phd{display:none}
+@media print{#rm,.bar{display:none!important}.phd{display:block!important;font:800 20px system-ui,sans-serif;margin:0 0 8px;color:#000}}
 @media print{textarea,.row,.tabs,.msg,p.sub,#ta,.noprint,.del{display:none!important}body{background:#fff;color:#000}.slot,.ord{break-inside:avoid;border-color:#999}}
 @media screen{
 :root{--bg:#f5f8f4;--line:#e1e7de}
@@ -405,6 +407,7 @@ function render(){
   let h='';
   if(tab==='dapur'){
     const ol=orders.filter(inF),tt=o=>o.total||o.hitung;
+    h+='<div class="phd">\u{1F373} Lembar kerja dapur \u00b7 '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'})+'</div>';
     
     for(const s of pick){
       const all=orders.filter(inF).filter(o=>!o.tb&&!o.wr).sort(byTime),grs=splitJ(all),both=grs.length>1;

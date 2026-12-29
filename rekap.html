@@ -518,13 +518,25 @@ function notaText(o){
   return (o.wr?'*NOTA SAKTI BOX \u00b7 WARUNG MITRA*\nWarung: '+(o.wn||'-')+'\n':'*NOTA SAKTI BOX*\n')+'Nama: '+o.nama+'\nAlamat: '+(o.alamat||'-')+(o.pk?'\n\u{1F3EA} TAKE AWAY / AMBIL SENDIRI\nAmbil: ':'\nAntar: ')+o.antar+'\n\n'+o.items.filter(i=>!isFee(i.n)).map(i=>i.q+'x '+i.n+' - '+rp(i.p)).join('\n')+(o.items.some(i=>isFee(i.n))?'\n\nOngkos kirim: '+rp(o.items.filter(i=>isFee(i.n)).reduce((a,i)=>a+i.p,0)):'')+'\n\n*Total: '+rp(o.total||o.hitung)+'*\nPembayaran: '+(o.bayar||'-')+'\n\nTerima kasih!';
 }
 $('#wa').onclick=()=>{if(!orders.length){info('Belum ada pesanan.',1);return}openWA(rekapText())};
+function ordYmd(o){
+  const w=new Date(Date.now()+7*36e5),y0=w.getUTCFullYear(),z=n=>String(n).padStart(2,'0');
+  if(o.src&&o.src.d)return o.src.d;
+  const m=String(o.antar||'').match(/(\d{1,2})\s+([A-Za-z]{3})/);if(!m)return '';
+  const mi=MON.indexOf(m[2].toLowerCase().replace('ags','agu').replace('agt','agu').replace('oct','okt').replace('dec','des').replace('may','mei').replace('aug','agu'));if(mi<0)return '';
+  const now=Date.UTC(y0,w.getUTCMonth(),w.getUTCDate());let y=y0,t=Date.UTC(y,mi,+m[1]);
+  if(t-now>183*864e5)y--;else if(now-t>183*864e5)y++;
+  return y+'-'+z(mi+1)+'-'+z(+m[1]);
+}
 $('#close').onclick=()=>{
   if(!orders.length){info('Belum ada pesanan untuk ditutup.',1);return}
-  const bl=orders.filter(o=>(o.st||0)<4).length;
-  if(!confirm((bl?'Masih '+bl+' pesanan belum Lunas. ':'')+'Tutup hari ini? Rekap disimpan ke Riwayat dan daftar pesanan dikosongkan.'))return;
-  const pack=orders.reduce((x,o)=>x+o.items.filter(i=>!isFee(i.n)).reduce((y,i)=>y+i.q,0),0),nilai=orders.reduce((x,o)=>x+(o.total||o.hitung),0);
-  hist.push({id:String(Date.now()),label:new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),n:orders.length,pack,nilai,orders});
-  saveHist();orders=[];done={};editId=null;editDraft=null;save();saveDone();render();info('Hari ditutup dan disimpan ke Riwayat.');laporanHari(hist[hist.length-1]);
+  const w=new Date(Date.now()+7*36e5),td=w.getUTCFullYear()+'-'+String(w.getUTCMonth()+1).padStart(2,'0')+'-'+String(w.getUTCDate()).padStart(2,'0');
+  const keep=orders.filter(o=>{const d=ordYmd(o);return d&&d>td}),cl=orders.filter(o=>!keep.includes(o));
+  if(!cl.length){info('Semua pesanan untuk tanggal berikutnya, belum ada yang perlu ditutup.',1);return}
+  const bl=cl.filter(o=>(o.st||0)<4).length;
+  if(!confirm((bl?'Masih '+bl+' pesanan belum Lunas. ':'')+'Tutup hari ini? '+cl.length+' pesanan disimpan ke Riwayat'+(keep.length?'; '+keep.length+' pesanan tanggal berikutnya tetap di daftar.':' dan daftar pesanan dikosongkan.')))return;
+  const pack=cl.reduce((x,o)=>x+o.items.filter(i=>!isFee(i.n)).reduce((y,i)=>y+i.q,0),0),nilai=cl.reduce((x,o)=>x+(o.total||o.hitung),0);
+  hist.push({id:String(Date.now()),label:new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),n:cl.length,pack,nilai,orders:cl});
+  saveHist();orders=keep;if(!keep.length)done={};editId=null;editDraft=null;save();saveDone();render();info('Hari ditutup dan disimpan ke Riwayat.'+(keep.length?' '+keep.length+' pesanan tanggal berikutnya tetap ada.':''));laporanHari(hist[hist.length-1]);
 };
 const ogN=d=>d.wr?FEEN:TBF;
 function editForm(){

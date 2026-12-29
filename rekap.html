@@ -1293,9 +1293,11 @@ var appMode=0,appStat={nw:0,up:0,cx:0},appWait=0;
 function syncApp(){
   const map=SB.orders;if(!map)return;
   const yd=dayShift(-3),hz=horizon();let chg=false;appWait=0;
+  const arch=new Set();try{for(const h of hist)for(const o of (h.orders||[])){arch.add(o.id);if(o.src)arch.add(o.src.o+'|'+o.src.d)}}catch(e){}
   for(const r of dayRecs(map)){
     const oid=r.o.src.o,d=r.o.src.d;
     if(imp[oid]==='p')continue;
+    if(arch.has(r.o.id)||arch.has(oid+'|'+d)){if(imp[r.key]===undefined){imp[r.key]=r.sig;saveImp()}continue}
     const cur=imp[r.key],ex=orders.findIndex(x=>x.id===r.o.id||(x.src&&x.src.o===oid&&x.src.d===d));
     if(r.x){
       if(cur!==undefined&&cur!=='x'){

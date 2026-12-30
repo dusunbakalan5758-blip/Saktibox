@@ -123,16 +123,23 @@ async function fbProvider(){
   var C=window.SB_FB;SB.fb=true;await fbLoad();
   var fb=window.firebase;if(!fb.apps.length)fb.initializeApp(C.cfg);
   var auth=fb.auth(),fs=fb.firestore();try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
+  try{await auth.getRedirectResult()}catch(e){if(e&&e.code==="auth/credential-already-in-use"&&e.credential){try{await auth.signInWithCredential(e.credential)}catch(x){log(x)}}else log(e)}
   var u=await new Promise(function(res){var off=auth.onAuthStateChanged(function(x){off();res(x)})});
   if(CUST&&!u){try{u=(await auth.signInAnonymously()).user}catch(e){log(e)}}
   SB.auth=auth;SB.user=u||null;
   SB.login=function(){var pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});
     return auth.signInWithPopup(pr).then(function(){location.reload()},function(e){if(e&&/popup/.test(e.code||""))return auth.signInWithRedirect(pr);throw e})};
+  SB.custLogin=function(){var cu=auth.currentUser,pr=new fb.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});
+    var done=function(){location.reload()};
+    if(cu&&cu.isAnonymous)return cu.linkWithPopup(pr).then(done,function(e){
+      if(e&&e.code==="auth/credential-already-in-use"&&e.credential)return auth.signInWithCredential(e.credential).then(done);
+      if(e&&/popup/.test(e.code||""))return cu.linkWithRedirect(pr);throw e});
+    return SB.login()};
   SB.logout=function(){return auth.signOut().then(function(){location.reload()})};
   var email=u&&!u.isAnonymous&&u.email?String(u.email).toLowerCase():"";
   var owner=!!(email&&u.emailVerified&&email===String(C.owner||"").toLowerCase());
   if(!u||(u.isAnonymous&&!CUST))return{db:null,us:null};
-  return{db:fsShim(fs),us:{id:async function(){return u.uid},isOwner:async function(){return owner},canEdit:async function(){return owner||!u.isAnonymous},can:async function(){return true}}}}
+  return{db:fsShim(fs),us:{id:async function(){return u.uid},isOwner:async function(){return owner},canEdit:async function(){return owner||(!u.isAnonymous&&!CUST)},can:async function(){return true}}}}
 (async function(){
   if(!window.claude&&window.SB_FB){
     try{var pv=await fbProvider(),db=pv.db,us=pv.us;

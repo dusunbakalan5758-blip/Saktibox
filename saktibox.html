@@ -461,14 +461,14 @@ i.ba,i.bb{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0
   <div class="nvb"><button class="nv on" data-nv="menu">🍽️ Menu</button><button class="nv" data-nv="promo">🎁 Promo</button></div>
   <div id="lvb" aria-live="polite"></div><div id="sbdg" style="font-size:11px;color:var(--m);margin:4px 2px"></div>
   <div id="vm">
-  <div id="jnr"></div><div id="mjx"></div><div id="ulg"></div>
+  <div id="jnr"></div><div id="mjx"></div><div id="ulg"></div><div id="pwa"></div>
   <div class="search"><input id="q" type="search" placeholder="🔍 Cari menu… (mis. tumis, ayam, bakso)"></div>
   <div id="ann"></div><div id="hr"></div><div id="stf"></div><div id="rw"></div>
   <details class="rd"><summary class="rt">✨ Bingung pesan apa? Minta saran menu</summary><div class="rc" style="margin-top:10px"><input id="rn" type="number" min="1" max="8" value="3" inputmode="numeric"><button id="rg">✨ Beri saran menu</button></div></details>
   <div id="scar"></div><div id="re"></div>
   <div id="rr"></div>
   <div class="chips" id="chips"></div>
-  <div id="wmx"></div><div id="vw" class="vwt"></div><div id="list"></div><div id="pwa"></div>
+  <div id="wmx"></div><div id="vw" class="vwt"></div><div id="list"></div>
   <div class="info" id="infob" hidden style="display:none">
   </div>
   </div>
@@ -1647,7 +1647,7 @@ function annDraw(){var e=$("ann");if(!e)return;var a=ANN,t=ymd(wib());
 function standalone(){return !!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)}
 function pwaDraw(){var e=$("pwa");if(!e)return;var x="";try{x=localStorage.getItem(LS+"_pwax")}catch(z){}
   if(standalone()||x){e.innerHTML="";return}
-  e.innerHTML='<div class="ann pw"><span>📲</span><div style="flex:1;font-size:13.5px"><b>Pasang di layar utama</b></div><button class="pwb" data-pw="1">Pasang</button><button data-pwx="1" aria-label="Tutup">×</button></div>'}
+  e.innerHTML='<div class="ann pw"><span>📲</span><div style="flex:1;font-size:13.5px"><b>Pasang Sakti Box di HP</b><br><small style="color:var(--m)">Pesan lebih cepat, tanpa buka browser</small></div><button class="pwb" data-pw="1">Pasang</button></div>'}
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DIP=e});
 window.addEventListener("appinstalled",function(){DIP=null;try{localStorage.setItem(LS+"_pwax","1")}catch(x){}pwaDraw()});
 function pwaGo(){
